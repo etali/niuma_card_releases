@@ -2,7 +2,7 @@
 
 一张牌桌，两种班次。拖动卡牌，和对手来一场职场较量。
 
-https://github.com/user-attachments/assets/ea93fb72-7b90-4ec4-81bd-3d9b167d06b0
+[观看游戏演示](https://github.com/etali/niuma_card_releases/releases/tag/promo-materials) · [下载视频原片（MOV，约 73 MiB）](https://github.com/etali/niuma_card_releases/releases/download/promo-materials/niuma.mov)
 
 - **上班**：经营自己的公司，积累资金、争夺用户，在回合对战中把生意做大。
 - **下班**：安排员工、采购工具，也给对手添点麻烦。谁先清空待办，谁先下班。
