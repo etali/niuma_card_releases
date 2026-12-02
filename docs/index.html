@@ -48,7 +48,6 @@ section{padding:clamp(48px,8vw,120px) clamp(16px,5vw,72px)}
 /* 两段视频等高：列宽按各自的宽高比分 */
 .duo{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.818fr .4625fr;gap:clamp(16px,2.4vw,32px);align-items:start}
 figure{margin:0}
-figcaption{text-align:center;font-size:15px;font-weight:700;opacity:.6;margin-top:14px}
 .table video,.phone video{width:100%;border:4px solid var(--ink);box-shadow:0 12px 0 rgba(0,0,0,.25);background:#516357}
 .table video{aspect-ratio:1440/792;object-fit:cover;border-radius:22px}
 .phone video{aspect-ratio:592/1280;object-fit:cover;border-radius:26px;outline:clamp(5px,.7vw,9px) solid #15110c;outline-offset:0}
@@ -135,11 +134,9 @@ footer a{margin:0 .7em;text-underline-offset:.25em}
   <div class="duo">
     <figure class="table">
       <video src="img/play.mp4" poster="img/poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="电脑上的下班局实机录像"></video>
-      <figcaption>电脑</figcaption>
     </figure>
     <figure class="phone">
       <video src="img/android.mp4" poster="img/android_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="安卓手机上的下班局实机录像"></video>
-      <figcaption>手机</figcaption>
     </figure>
   </div>
 </section>
