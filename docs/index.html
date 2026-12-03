@@ -87,6 +87,7 @@ footer a{margin:0 .7em;text-underline-offset:.25em}
 
 @media (max-width:760px){
   .hero{min-height:auto;flex-direction:column}
+  .hero-copy{width:100%}
   .hero picture{position:relative;inset:auto;order:2}
   .hero picture img{height:auto}
   .hero::after{display:none}
@@ -97,7 +98,9 @@ footer a{margin:0 .7em;text-underline-offset:.25em}
   .phone{width:62%;margin:0 auto}
   .wall{grid-template-columns:repeat(4,1fr);gap:10px}
   .card{border-width:2px;border-radius:9px;box-shadow:0 3px 0 var(--ink)}
-  .btn{font-size:16px;padding:.55em .9em}
+  .dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:23rem;gap:12px}
+  .end .dl{margin-inline:auto}
+  .btn{justify-content:center;min-height:44px;font-size:clamp(14px,4vw,16px);padding:.55em .4em;gap:.35em}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -122,11 +125,15 @@ footer a{margin:0 .7em;text-underline-offset:.25em}
         Windows 版
       </a>
       <a class="btn alt" id="dl-android" href="https://github.com/etali/niuma_card_releases/releases/latest/download/niuma.apk">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A9.6 9.6 0 0 0 1.5 17h21a9.6 9.6 0 0 0-4.9-7.5zM7 14.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
-        安卓版
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="android-mark" d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A9.6 9.6 0 0 0 1.5 17h21a9.6 9.6 0 0 0-4.9-7.5zM7 14.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+        安卓普通版
+      </a>
+      <a class="btn alt" id="dl-android-taptap" href="https://github.com/etali/niuma_card_releases/releases/latest/download/niuma-taptap.apk">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#android-mark"/></svg>
+        安卓 TapTap 版
       </a>
     </div>
-    <p class="fine">免费 · 单机对电脑 · 局域网对战</p>
+    <p class="fine">免费 · 单机对电脑 · 局域网对战<br>安卓普通版可直接开玩，TapTap 版需登录并完成防沉迷核验。</p>
   </div>
 </header>
 
@@ -175,7 +182,8 @@ footer a{margin:0 .7em;text-underline-offset:.25em}
     <div class="dl">
       <a class="btn" href="https://github.com/etali/niuma_card_releases/releases/latest/download/niuma.dmg">macOS 版</a>
       <a class="btn alt" href="https://github.com/etali/niuma_card_releases/releases/latest/download/niuma.zip">Windows 版</a>
-      <a class="btn alt" href="https://github.com/etali/niuma_card_releases/releases/latest/download/niuma.apk">安卓版</a>
+      <a class="btn alt" href="https://github.com/etali/niuma_card_releases/releases/latest/download/niuma.apk">安卓普通版</a>
+      <a class="btn alt" href="https://github.com/etali/niuma_card_releases/releases/latest/download/niuma-taptap.apk">安卓 TapTap 版</a>
     </div>
   </div>
 </section>
@@ -196,7 +204,8 @@ footer a{margin:0 .7em;text-underline-offset:.25em}
 // 按访客的系统把对应的版本放到最前、标成主按钮
 {const ua=navigator.userAgent,id=/Android/i.test(ua)?"dl-android":/Windows/i.test(ua)?"dl-win":null;
  if(id){const m=document.getElementById("dl-mac"),f=document.getElementById(id);
-  m.classList.add("alt");f.classList.remove("alt");f.parentNode.insertBefore(f,m)}}
+  m.classList.add("alt");f.classList.remove("alt");m.before(f);
+  if(id==="dl-android")f.after(document.getElementById("dl-android-taptap"))}}
 </script>
 </body>
 </html>
