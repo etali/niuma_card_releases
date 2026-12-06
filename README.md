@@ -1,6 +1,6 @@
 # 牛马牌
 
-《牛马牌》也叫「下班牌」。谁先清空待办，谁先下班。
+谁先清空待办，谁先下班。
 
 **[游戏主页 →](https://etali.github.io/niuma_card_releases/)**
 
