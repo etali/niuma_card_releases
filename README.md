@@ -22,3 +22,7 @@ https://github.com/user-attachments/assets/ea93fb72-7b90-4ec4-81bd-3d9b167d06b0
 第一次玩，可以点击「怎么玩」，跟着教程试一局。
 
 [所有版本与更新说明](https://github.com/etali/niuma_card_releases/releases)
+
+### 主页发布
+
+合并主页工作流后，在本公开仓库 Settings → Pages → Source 一次性选择 GitHub Actions，再从 main 手动运行 Publish homepage。首次可先部署纯下载主页。上游将扁平的 niuma-web.zip 上传到最新公开 Release 后，向本仓库发送 web-release-ready repository_dispatch（使用有权限的跨仓库凭据），或手动重跑主页工作流。仅上传或替换附件不会可靠触发部署，使用 GITHUB_TOKEN 产生的发布事件也可能不触发后续工作流。每次部署都读取本仓库 main 和当前 latest Release，缺包时隐藏试玩入口，有包时从主页进入 play/。重发后同样需要触发部署。
