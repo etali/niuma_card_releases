@@ -1,7 +1,26 @@
-param([Parameter(Mandatory)][string]$Destination, [string]$WebZip)
+param([Parameter(Mandatory)][string]$Destination, [Parameter(Mandatory)][string]$Manifest, [string]$WebZip)
 $ErrorActionPreference = 'Stop'
 if (Test-Path $Destination) { throw 'Use a new output directory.' }
 Copy-Item "$PSScriptRoot/../docs" $Destination -Recurse
+$assets = Get-Content -LiteralPath $Manifest -Raw -Encoding UTF8 | ConvertFrom-Json
+$page = (Resolve-Path "$Destination/index.html").Path
+$html = [IO.File]::ReadAllText($page)
+$html = [regex]::Replace($html, '(?s)<a\b[^>]* data-asset="([^"]+)"[^>]*>.*?</a>', {
+    param($match)
+    $asset = $assets.($match.Groups[1].Value)
+    if (!$asset) { return '' }
+    $url = [Net.WebUtility]::HtmlEncode($asset.url)
+    $tag = [Net.WebUtility]::HtmlEncode($asset.tag)
+    return $match.Value.Insert(2, " href=`"$url`" data-version=`"$tag`" aria-description=`"$tag`"")
+})
+$web = $assets.'niuma-web.zip'
+if ([bool]$web -ne [bool]$WebZip) { throw 'Web archive and manifest disagree.' }
+$link = ''
+if ($web) {
+    $tag = [Net.WebUtility]::HtmlEncode($web.tag)
+    $link = "<a class=`"btn alt`" href=`"./play/`" data-version=`"$tag`" aria-description=`"$tag`">&#27983;&#35272;&#22120;&#35797;&#29609;</a>"
+}
+[IO.File]::WriteAllText($page, $html.Replace('<!-- browser-play -->', $link))
 if (!$WebZip) { return }
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -19,8 +38,3 @@ try {
         [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, (Join-Path $play.FullName $entry.Name))
     }
 } finally { $archive.Dispose() }
-$page = (Resolve-Path "$Destination/index.html").Path
-$html = [IO.File]::ReadAllText($page)
-$marker = '<!-- browser-play -->'
-if (!$html.Contains($marker)) { throw 'Missing homepage marker' }
-[IO.File]::WriteAllText($page, $html.Replace($marker, '<a class="btn alt" href="./play/">&#27983;&#35272;&#22120;&#35797;&#29609;</a>'))
