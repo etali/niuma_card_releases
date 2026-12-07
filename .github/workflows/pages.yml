@@ -28,25 +28,22 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Find Web export on latest public release
+      - name: Select latest stable release per package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh api "repos/$GITHUB_REPOSITORY/releases/latest" > release.json 2> api.err; then
-            asset=$(jq -er '[.assets[] | select(.name == "niuma-web.zip" and .state == "uploaded")][0].id // "missing"' release.json)
-            if [[ "$asset" != missing ]]; then
-              gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$asset" > "$RUNNER_TEMP/niuma-web.zip"
-            fi
-          elif ! grep -q 'HTTP 404' api.err; then
-            cat api.err >&2
-            exit 1
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            python3 scripts/select-assets.py > manifest.json
+          id=$(jq -r '."niuma-web.zip".id // empty' manifest.json)
+          if [[ -n "$id" ]]; then
+            gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$id" > "$RUNNER_TEMP/niuma-web.zip"
           fi
       - name: Assemble homepage
         shell: pwsh
         run: |
           $zip = "$env:RUNNER_TEMP/niuma-web.zip"
-          if (Test-Path $zip) { ./scripts/build-pages.ps1 -Destination site -WebZip $zip }
-          else { ./scripts/build-pages.ps1 -Destination site }
+          if (!(Test-Path $zip)) { $zip = $null }
+          ./scripts/build-pages.ps1 -Destination site -Manifest manifest.json -WebZip $zip
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
