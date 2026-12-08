@@ -14,6 +14,7 @@ https://github.com/user-attachments/assets/ea93fb72-7b90-4ec4-81bd-3d9b167d06b0
 
 - **[下载 macOS 版](https://etali.github.io/niuma_card_releases/)**：打开 DMG，双击「安装牛马牌.pkg」，按提示安装。
 - **[下载 Windows 版](https://etali.github.io/niuma_card_releases/)**：完整解压 ZIP，双击「牛马牌.exe」。
+- **[iOS TestFlight](https://testflight.apple.com/join/zaMY8xNg)**：在 iPhone 或 iPad 上打开邀请，按提示安装测试版。
 - 安卓普通版安装后可直接开玩。[下载安卓普通版](https://etali.github.io/niuma_card_releases/)
 - 安卓 TapTap 版需登录 TapTap 并完成防沉迷核验。[下载安卓 TapTap 版](https://etali.github.io/niuma_card_releases/)
 
@@ -25,4 +26,4 @@ https://github.com/user-attachments/assets/ea93fb72-7b90-4ec4-81bd-3d9b167d06b0
 
 ### 主页发布
 
-合并主页工作流后，在本公开仓库 Settings → Pages → Source 一次性选择 GitHub Actions，再从 main 手动运行 Publish homepage。首次可先部署纯下载主页。上游发布或更新任一平台的正式包后，向本仓库发送 web-release-ready repository_dispatch（使用有权限的跨仓库凭据），或手动重跑主页工作流。仅上传或替换附件不会可靠触发部署，使用 GITHUB_TOKEN 产生的发布事件也可能不触发后续工作流。每次部署都读取本仓库 main 和公开稳定 Release，按平台选择最近一次含对应附件的版本。未发布过的平台隐藏入口，网页版解压到 play/。重发后同样需要触发部署。
+合并主页工作流后，在本公开仓库 Settings → Pages → Source 一次性选择 GitHub Actions，再从 main 手动运行 Publish homepage。首次可先部署纯下载主页。上游发布或更新任一平台的正式包后，向本仓库发送 web-release-ready repository_dispatch（使用有权限的跨仓库凭据），或手动重跑主页工作流。仅上传或替换附件不会可靠触发部署，使用 GITHUB_TOKEN 产生的发布事件也可能不触发后续工作流。每次部署都读取本仓库 main 和公开稳定 Release，按平台选择最近一次含对应附件的版本。缺少附件时隐藏对应下载入口，网页版解压到 play/。iOS TestFlight 入口直接使用 Apple 公开邀请链接。重发后同样需要触发部署。

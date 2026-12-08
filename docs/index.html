@@ -127,6 +127,10 @@ footer a{display:inline-block;margin:0 .7em;text-underline-offset:.25em}
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
         Windows 版
       </a>
+      <a class="btn alt" data-platform="ios" href="https://testflight.apple.com/join/zaMY8xNg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>
+        iOS TestFlight
+      </a>
       <a class="btn alt" id="dl-android" data-asset="niuma.apk">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A9.6 9.6 0 0 0 1.5 17h21a9.6 9.6 0 0 0-4.9-7.5zM7 14.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
         安卓普通版
@@ -175,6 +179,7 @@ footer a{display:inline-block;margin:0 .7em;text-underline-offset:.25em}
       <!-- browser-play -->
       <a class="btn" data-asset="niuma.dmg">macOS 版</a>
       <a class="btn alt" data-asset="niuma.zip">Windows 版</a>
+      <a class="btn alt" data-platform="ios" href="https://testflight.apple.com/join/zaMY8xNg">iOS TestFlight</a>
       <a class="btn alt" data-asset="niuma.apk">安卓普通版</a>
       <a class="btn alt" data-asset="niuma-taptap.apk">安卓 TapTap 版</a>
     </div>
@@ -197,10 +202,13 @@ footer a{display:inline-block;margin:0 .7em;text-underline-offset:.25em}
 .forEach(n=>{const d=document.createElement("div");d.className="card";d.innerHTML=`<img src="img/cards/${n}.webp" alt="" loading="lazy">`;wall.appendChild(d)});
 // 按访客的系统把对应的版本放到最前、标成主按钮
 const ua = navigator.userAgent;
-const preferred = /Android/i.test(ua) ? ["niuma.apk", "niuma-taptap.apk"] :
-  /Windows/i.test(ua) ? ["niuma.zip"] : ["niuma.dmg"];
+// iPad 请求桌面站点时会使用 Macintosh 标识。
+const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+const preferred = isIOS ? ['[data-platform="ios"]'] :
+  /Android/i.test(ua) ? ['[data-asset="niuma.apk"]', '[data-asset="niuma-taptap.apk"]'] :
+  /Windows/i.test(ua) ? ['[data-asset="niuma.zip"]'] : ['[data-asset="niuma.dmg"]'];
 document.querySelectorAll(".dl").forEach(group => {
-  const links = preferred.map(name => group.querySelector('[data-asset="' + name + '"]')).filter(Boolean);
+  const links = preferred.map(selector => group.querySelector(selector)).filter(Boolean);
   group.prepend(...links);
   group.querySelectorAll(".btn").forEach((button, index) => button.classList.toggle("alt", index !== 0));
 });
