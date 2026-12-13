@@ -1,14 +1,12 @@
 # 牛马牌
 
-谁先清空待办，谁先下班。
+[![牛马牌](docs/img/og.jpg)](https://etali.github.io/niuma_card_releases/)
 
-**[游戏主页 →](https://etali.github.io/niuma_card_releases/)**
+**谁先清空待办，谁先下班。** 拖员工到工作上开工，喝咖啡升级。让 HR 挖人，派领导把工作甩给对手。
 
-https://github.com/user-attachments/assets/ea93fb72-7b90-4ec4-81bd-3d9b167d06b0
+[下载或在线试玩](https://etali.github.io/niuma_card_releases/) · [看 22 秒玩法演示](https://etali.github.io/niuma_card_releases/#play) · [翻翻 30 张牌](https://etali.github.io/niuma_card_releases/#catalog-title)
 
-[宣传素材](https://github.com/etali/niuma_card_releases/releases/tag/promo-materials) · [下载视频原片（MOV，约 73 MiB）](https://github.com/etali/niuma_card_releases/releases/download/promo-materials/niuma.mov)
-
-安排员工、采购工具，也可以给对手添点麻烦。游戏支持人机对战和局域网对战。
+支持单人闯关、人机对战和局域网对战。
 
 ## 下载游玩
 
@@ -23,6 +21,14 @@ https://github.com/user-attachments/assets/ea93fb72-7b90-4ec4-81bd-3d9b167d06b0
 第一次玩，可以点击「怎么玩」，跟着教程试一局。
 
 [所有版本与更新说明](https://github.com/etali/niuma_card_releases/releases)
+
+## 宣传素材
+
+新版玩法演示 · [电脑横屏](docs/img/play.mp4) · [手机竖屏](docs/img/android.mp4) · 22 秒，无声
+
+[往期宣传片](https://github.com/user-attachments/assets/ea93fb72-7b90-4ec4-81bd-3d9b167d06b0) · [宣传素材](https://github.com/etali/niuma_card_releases/releases/tag/promo-materials) · [下载视频原片（MOV，约 73 MiB）](https://github.com/etali/niuma_card_releases/releases/download/promo-materials/niuma.mov)
+
+主页的横竖屏插画和标题沿用游戏主视觉，基于项目角色和构图经 OpenAI ImageGen 重绘。卡牌和演示取自游戏画面。
 
 ### 主页发布
 
