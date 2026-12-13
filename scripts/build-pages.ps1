@@ -5,6 +5,11 @@ Copy-Item "$PSScriptRoot/../docs" $Destination -Recurse
 $assets = Get-Content -LiteralPath $Manifest -Raw -Encoding UTF8 | ConvertFrom-Json
 $page = (Resolve-Path "$Destination/index.html").Path
 $html = [IO.File]::ReadAllText($page)
+# Give updated homepage assets fresh URLs even while the old files are cached.
+foreach ($file in 'home.css', 'home.js', 'img/hero.webp', 'img/hero_s.webp', 'img/title.webp') {
+    $hash = (Get-FileHash -LiteralPath (Join-Path $Destination $file) -Algorithm SHA256).Hash.Substring(0, 12)
+    $html = $html.Replace($file, "${file}?v=$hash")
+}
 $html = [regex]::Replace($html, '(?s)<a\b[^>]* data-asset="([^"]+)"[^>]*>.*?</a>', {
     param($match)
     $asset = $assets.($match.Groups[1].Value)
