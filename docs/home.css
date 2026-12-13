@@ -140,7 +140,7 @@ footer a {padding:.42em 0}
   .note strong {display:block;margin-bottom:.25em}
   h2 {font-size:clamp(22px,5.7vw,32px)}
   .reels {grid-template-columns:1fr;gap:30px}
-  .phone {width:60%;max-width:280px;margin:auto}
+  .phone {grid-row:1;width:100%;max-width:380px;max-width:min(380px,50svh);margin:auto}
   .end {padding:3.5em 0}
   .end>img {width:68px}
 }

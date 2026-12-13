@@ -2,9 +2,9 @@
 
 [![牛马牌](docs/img/og.jpg)](https://etali.github.io/niuma_card_releases/)
 
-**谁先清空待办，谁先下班。** 把员工拖到工作上就能开工。先给他一杯咖啡，看看他能卷成什么样。
+**谁先清空待办，谁先下班。** 拖员工到工作上开工，喝咖啡升级。让 HR 挖人，派领导把工作甩给对手。
 
-[下载或在线试玩](https://etali.github.io/niuma_card_releases/) · [看实机演示](https://etali.github.io/niuma_card_releases/#play) · [翻翻 30 张牌](https://etali.github.io/niuma_card_releases/#catalog-title)
+[下载或在线试玩](https://etali.github.io/niuma_card_releases/) · [看 22 秒玩法演示](https://etali.github.io/niuma_card_releases/#play) · [翻翻 30 张牌](https://etali.github.io/niuma_card_releases/#catalog-title)
 
 支持单人闯关、人机对战和局域网对战。
 
@@ -24,7 +24,9 @@
 
 ## 宣传素材
 
-[宣传片](https://github.com/user-attachments/assets/ea93fb72-7b90-4ec4-81bd-3d9b167d06b0) · [宣传素材](https://github.com/etali/niuma_card_releases/releases/tag/promo-materials) · [下载视频原片（MOV，约 73 MiB）](https://github.com/etali/niuma_card_releases/releases/download/promo-materials/niuma.mov)
+新版玩法演示 · [电脑横屏](docs/img/play.mp4) · [手机竖屏](docs/img/android.mp4) · 22 秒，无声
+
+[往期宣传片](https://github.com/user-attachments/assets/ea93fb72-7b90-4ec4-81bd-3d9b167d06b0) · [宣传素材](https://github.com/etali/niuma_card_releases/releases/tag/promo-materials) · [下载视频原片（MOV，约 73 MiB）](https://github.com/etali/niuma_card_releases/releases/download/promo-materials/niuma.mov)
 
 主页的横竖屏插画和标题沿用游戏主视觉，基于项目角色和构图经 OpenAI ImageGen 重绘。卡牌和演示取自游戏画面。
 
