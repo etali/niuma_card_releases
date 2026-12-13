@@ -1,0 +1,154 @@
+/* 与游戏公用墨绿桌布、暖纸和切角票。 */
+:root {
+  --desk:#495e54;
+  --felt:#384d45;
+  --paper:#faf2de;
+  --ink:#3b342e;
+  --gold:#f4ca71;
+}
+* {box-sizing:border-box}
+html {background:var(--felt);color:var(--paper);font:17px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+body,h1,h2,p,figure {margin:0}
+body {text-align:center}
+img,video {display:block;width:100%;height:auto}
+a {color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,video:focus-visible {outline:3px solid #e69a3a;outline-offset:5px}
+button {font:inherit;color:inherit;border:none;background:none;padding:0;cursor:pointer}
+.paper,.primary a,#groups [aria-pressed=true],.next {
+  background:var(--paper) url(img/paper.png) center/190px;
+  background-blend-mode:soft-light;
+  color:var(--ink);
+}
+.hero {
+  height:clamp(610px,56.25vw,1080px);
+  position:relative;
+  isolation:isolate;
+  margin:auto;
+  max-width:1920px;
+}
+.hero picture,.hero picture img {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero picture img {object-fit:cover}
+.hero-copy {position:absolute;top:16.6%;width:43.5%;left:28.25%}
+h1 {width:93%;margin:0 auto;transform:rotate(-2deg)}
+.tag {font-size:clamp(21px,1.94vw,36px);font-weight:800;margin:1.5% auto 5%;letter-spacing:.07em;text-shadow:0 2px 2px #34231b42}
+.dl {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin:auto;column-gap:clamp(12px,1.4vw,24px);row-gap:8px}
+.btn {display:inline-flex;align-items:center;justify-content:center;gap:.3em;font-size:clamp(14px,1.05vw,18px);min-height:40px;font-weight:600;position:relative;white-space:nowrap}
+.btn svg {width:1.14em;height:1.14em}
+.btn[data-asset]:not([href]) {display:none}
+.dl>.btn:hover,footer a:hover {text-decoration:underline;text-underline-offset:.28em}
+.dl>.btn:hover {color:var(--gold)}
+.primary {flex-basis:100%;display:flex;justify-content:center;align-items:stretch;gap:3.5%;margin:0 auto 1.5%}
+.primary a {
+  font-size:clamp(18px,1.48vw,26px);
+  font-weight:800;
+  min-height:clamp(54px,4.5vw,80px);
+  min-width:40%;
+  padding:.45em .93em;
+  border:2px solid var(--ink);
+  border-radius:5px 11px 6px 5px;
+  box-shadow:0 .17em 0 var(--ink),0 .34em .4em #1b1a1533;
+}
+.primary a:first-child {background-color:var(--gold);transform:rotate(-1.4deg)}
+.primary a+a {transform:rotate(1.35deg)}
+.primary a[href="./play/"]::before {content:"";width:0;height:0;border:solid transparent;border-width:.34em 0 .34em .54em;border-left-color:currentColor;margin-right:.12em}
+.btn[data-version]:is(:hover,:focus-visible)::after {
+  content:attr(data-version);
+  position:absolute;
+  bottom:100%;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--ink);
+  padding:.16em .6em;
+  color:var(--paper);
+  font:600 .8rem/1.5 system-ui;
+  border-radius:4px;
+  z-index:3;
+}
+.fine,.notice {font-size:clamp(13px,1.05vw,18px);text-wrap:balance}
+.fine {margin-top:4%;font-weight:700;color:#ffeab3}
+.notice {font-size:clamp(12px,.88vw,16px);margin-top:.45em;color:#f5eee0}
+.next {
+  display:inline-flex;align-items:center;gap:.6em;
+  position:absolute;bottom:-12px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  padding:8px 22px;border:2px solid var(--ink);border-radius:3px;font-size:15px;font-weight:800;
+  box-shadow:0 3px var(--ink)
+}
+.next span {color:#aa4738}
+.wrap {max-width:1100px;margin:auto;width:88%}
+section {padding:clamp(72px,7vw,132px) 0}
+#play {background-color:#f7efdb}
+h2 {font-size:clamp(26px,3.2vw,48px);font-weight:900;line-height:1.2;letter-spacing:.025em;text-wrap:balance}
+h2+p {font-size:clamp(15px,1.35vw,20px);margin:1.05em auto 2em;text-wrap:balance}
+.reels {display:grid;grid-template-columns:2.75fr 1fr;align-items:center;gap:3.3%;margin-inline:auto}
+figure {background:var(--ink);border:5px solid var(--ink);border-radius:12px;box-shadow:0 5px 0 #544638,0 18px 30px #3926202e;overflow:hidden}
+.desk video {aspect-ratio:8/5}
+.phone {border-radius:22px;border-width:6px}
+.phone video {aspect-ratio:9/16}
+.catalog {background:var(--desk)}
+.catalog .wrap {max-width:1040px}
+#groups {display:flex;align-items:center;justify-content:center;gap:1.4em;margin:0 auto 2.6em}
+#groups button {min-height:44px;font-size:18px;font-weight:700;padding:0 .85em;border-bottom:2px solid transparent}
+#groups button[aria-pressed=true] {background-color:var(--gold);box-shadow:0 3px var(--ink);border-radius:4px;transform:rotate(-2deg)}
+#groups button:hover {border-bottom-color:var(--gold)}
+#hand {display:grid;grid-template-columns:repeat(6,1fr);gap:2%;align-items:center;padding-top:10px}
+#hand button {border-radius:9%;filter:drop-shadow(1px 4px 1px #10161055)}
+#hand img {clip-path:inset(1% 1% round 8% / 6%)}
+#hand button[aria-pressed=true] {transform:translateY(-10%) rotate(-3deg);filter:drop-shadow(0 2px 0 var(--gold)) drop-shadow(0 7px 4px #20271f66)}
+.note {margin:2.1em auto 0;border-radius:4px;box-shadow:0 4px #342b22;display:flex;align-items:center;justify-content:flex-start;gap:1em;max-width:720px;min-height:100px;text-align:left;padding:1em 1.4em}
+.note strong {white-space:nowrap;font-size:1.13em;color:#9e412d}
+.end {padding:4.5em 0}
+.end>img {width:84px;margin:0 auto 20px;border-radius:22%;box-shadow:1px 4px var(--ink);transform:rotate(-6deg)}
+.end .dl {max-width:560px;margin-top:1.65em}
+.end .dl>.btn:hover {color:#a34431}
+footer {display:flex;justify-content:center;flex-wrap:wrap;gap:.6em 1.7em;padding:2.4em 1.25em;font-size:14px}
+footer a {padding:.42em 0}
+@media (hover:hover) {
+  #hand button:hover {transform:translateY(-10%) rotate(2deg)}
+  .primary a:hover {transform:translateY(-4px) rotate(.4deg)}
+}
+.primary a:active {transform:translateY(3px);box-shadow:0 1px var(--ink)}
+@media (prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+  .primary a,#hand button {transition:transform .18s ease-out,filter .18s ease-out}
+  h1 {animation:drop .45s both cubic-bezier(.19,.86,.32,1.16)}
+  @keyframes drop {from {transform:translateY(-12px) rotate(-5deg);opacity:.2}}
+}
+@media(min-width:761px) and (max-width:1010px) {
+  .hero {height:570px}
+  .hero-copy {top:17%;width:44%;left:28%}
+  .dl {column-gap:14px;row-gap:0}
+  .dl>.btn {min-width:39%;font-size:15px}
+  .fine {margin-top:1em}
+  .primary a {font-size:16px}
+}
+@media(max-width:760px) {
+  .hero {height:clamp(675px,178vw,1170px);background:#495e54}
+  .hero picture img {object-position:center top}
+  .hero-copy {top:max(26.5%,47.2vw);left:5%;width:90%}
+  h1 {width:76%;max-width:370px}
+  .tag {margin:2% 0 6%;font-size:clamp(18px,4.9vw,25px)}
+  .dl {column-gap:3%;row-gap:0;width:94%;max-width:438px}
+  .dl>.btn {width:46%;font-size:15px;min-height:41px}
+  .primary {gap:3%;margin-bottom:3%}
+  .primary a {min-width:46%;padding:.45em .56em;font-size:clamp(15px,4.25vw,20px);min-height:50px}
+  .fine {margin-top:3%;font-size:13px}
+  .notice {max-width:24em;margin:.55em auto 0;line-height:1.55}
+  #groups {gap:0;justify-content:space-between;margin-bottom:1.55em}
+  #groups button {font-size:15px;padding:0 .65em}
+  #hand {grid-template-columns:repeat(3,1fr);gap:22px 4%}
+  .note {min-height:7.8em;padding:.9em 1.1em;gap:.4em;font-size:15px;display:block;margin-top:1.5em}
+  .note strong {display:block;margin-bottom:.25em}
+  h2 {font-size:clamp(22px,5.7vw,32px)}
+  .reels {grid-template-columns:1fr;gap:30px}
+  .phone {width:60%;max-width:280px;margin:auto}
+  .end {padding:3.5em 0}
+  .end>img {width:68px}
+}
+@media(max-width:355px){
+  .hero {height:648px}
+  .hero-copy {left:3%;width:94%;top:26%}
+  .tag {font-size:17px}
+  .primary a,.dl>.btn {font-size:14px}
+  #groups button {font-size:14px;padding:0 .5em}
+  .fine {font-size:12px}
+}
