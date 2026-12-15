@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -44,8 +45,69 @@ jobs:
           $zip = "$env:RUNNER_TEMP/niuma-web.zip"
           if (!(Test-Path $zip)) { $zip = $null }
           ./scripts/build-pages.ps1 -Destination site -Manifest manifest.json -WebZip $zip
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        id: upload
         with:
           path: site
-      - uses: actions/deploy-pages@v4
+      - name: Deploy the uploaded Pages artifact by ID
         id: deploy
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        timeout-minutes: 13
+        env:
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        with:
+          retries: 0
+          debug: false
+          script: |
+            const { setTimeout: sleep } = require('node:timers/promises')
+            const { actions, repos } = github.rest
+            const id = Number(process.env.ARTIFACT_ID)
+            if (!Number.isSafeInteger(id) || id <= 0 || String(id) !== process.env.ARTIFACT_ID) {
+              throw new Error('Missing or invalid Pages upload ID')
+            }
+
+            // Only retry reads. A lost response to a create request can still mean success.
+            async function read(get, params, signal) {
+              for (let ms = 1000; ; ms = Math.min(ms * 2, 15000)) {
+                try {
+                  return (await get({ ...context.repo, ...params, request: { signal } })).data
+                } catch (error) {
+                  if (error.status !== 404 && !(error.status >= 500)) throw error
+                  core.info(`Read returned HTTP ${error.status}, retrying in ${ms / 1000}s`)
+                  await sleep(ms, null, { signal })
+                }
+              }
+            }
+
+            // deploy-pages lists by name, which can miss a just-finalized upload.
+            const artifact = await read(actions.getArtifact, { artifact_id: id }, AbortSignal.timeout(90000))
+            if (artifact.id !== id || artifact.workflow_run?.id !== context.runId ||
+                artifact.name !== 'github-pages' || artifact.expired !== false || !(artifact.size_in_bytes > 0)) {
+              throw new Error(`Invalid Pages artifact ${id} for run ${context.runId}`)
+            }
+
+            const { data: deployment } = await repos.createPagesDeployment({
+              ...context.repo, artifact_id: id, pages_build_version: context.sha,
+              oidc_token: await core.getIDToken()
+            })
+            if (!deployment.id) throw new Error('Pages did not return a deployment ID')
+            core.info(`Created Pages deployment ${deployment.id} for artifact ${id}`)
+            core.setOutput('page_url', deployment.page_url)
+
+            const target = { pages_deployment_id: deployment.id }
+            const stop = new AbortController()
+            for (const event of ['SIGINT', 'SIGTERM']) process.once(event, () => stop.abort())
+            const signal = AbortSignal.any([stop.signal, AbortSignal.timeout(600000)])
+            const failed = ['deployment_failed', 'deployment_content_failed', 'deployment_cancelled', 'deployment_lost']
+            try {
+              for (let ms = 5000; ; ms = Math.min(ms * 1.5, 30000)) {
+                await sleep(ms, null, { signal })
+                const { status } = await read(repos.getPagesDeployment, target, signal)
+                core.info(`Pages status: ${status}`)
+                if (status === 'succeed') return
+                if (failed.includes(status)) return core.setFailed(status)
+              }
+            } catch (error) {
+              await repos.cancelPagesDeployment({ ...context.repo, ...target })
+              throw error
+            }
