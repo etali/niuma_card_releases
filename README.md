@@ -32,4 +32,6 @@
 
 ### 主页发布
 
-合并主页工作流后，在本公开仓库 Settings → Pages → Source 一次性选择 GitHub Actions，再从 main 手动运行 Publish homepage。首次可先部署纯下载主页。上游发布或更新任一平台的正式包后，向本仓库发送 web-release-ready repository_dispatch（使用有权限的跨仓库凭据），或手动重跑主页工作流。仅上传或替换附件不会可靠触发部署，使用 GITHUB_TOKEN 产生的发布事件也可能不触发后续工作流。每次部署都读取本仓库 main 和公开稳定 Release，按平台选择最近一次含对应附件的版本。缺少附件时隐藏对应下载入口，网页版解压到 play/。iOS TestFlight 入口直接使用 Apple 公开邀请链接。重发后同样需要触发部署。
+主页的美术、网页和演示资源保存在本仓库 `main` 的 [docs](docs/) 目录，组装脚本保存在 [scripts](scripts/)。正式发布公开下载包时，发布流程按平台选取最新的稳定版附件，生成下载入口和 `play/` 网页版。缺少附件时隐藏对应入口。
+
+只修改主页素材或手工调整 Release 后，维护者可在签名与发布工作流中选择 `main` 和 `homepage` 单独更新主页，运行位置可选 Mac 本机或 GitHub 托管。该流程将生成的静态文件推送到 `gh-pages` 分支，GitHub Pages 从分支根目录发布。请在 `main` 上修改源文件。
