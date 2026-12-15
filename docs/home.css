@@ -33,6 +33,11 @@ button {font:inherit;color:inherit;border:none;background:none;padding:0;cursor:
   min-height:100%;max-height:100%;
   object-fit:cover;
 }
+/* 横屏用桌布下方的留白，竖屏贴着标题两侧。 */
+.week-art {
+  position:absolute;z-index:-1;pointer-events:none;opacity:.84;
+  width:max(48%,540px);left:50%;bottom:4%;transform:translateX(-50%);
+}
 .hero-copy {position:absolute;top:16.6%;width:43.5%;left:28.25%}
 h1 {width:93%;margin:0 auto;transform:rotate(-2deg)}
 .tag {font-size:clamp(21px,1.94vw,36px);font-weight:800;margin:1.5% auto 5%;letter-spacing:.07em;text-shadow:0 2px 2px #34231b42}
@@ -128,6 +133,7 @@ footer a {padding:.42em 0}
   @keyframes drop {from {transform:translateY(-12px) rotate(-5deg);opacity:.2}}
 }
 @media(max-width:1240px) {
+  .week-art {bottom:2.5%}
   .dl>.btn {width:40%;padding:0}
   .dl {column-gap:3%}
 }
@@ -137,15 +143,17 @@ footer a {padding:.42em 0}
 }
 @media(min-width:761px) and (max-width:1010px) {
   .hero:has(.primary a+a) {height:570px}
+  .week-art {bottom:1.25%}
   .hero-copy {top:17%;width:44%;left:28%}
   .fine {margin-top:1em}
   .primary a {font-size:16px}
 }
 @media(max-width:760px) {
-  .hero {height:clamp(675px,178vw,1170px);background:#495e54}
+  .hero {--copy-top:max(26.5%,47.2vw);height:clamp(675px,178vw,1170px);background:#495e54}
   .hero:has(.dl>.btn:nth-last-child(5)) {min-height:760px}
   .hero picture img {object-position:center top}
-  .hero-copy {top:max(26.5%,47.2vw);left:5%;width:90%}
+  .week-art {width:min(100%,610px);top:var(--copy-top);bottom:auto}
+  .hero-copy {top:var(--copy-top);left:5%;width:90%}
   h1 {width:76%;max-width:370px}
   .tag {margin:2% 0 6%;font-size:clamp(18px,4.9vw,25px)}
   .dl {width:94%;max-width:438px}
@@ -166,8 +174,8 @@ footer a {padding:.42em 0}
   .end>img {width:68px}
 }
 @media(max-width:355px){
-  .hero {height:648px}
-  .hero-copy {left:3%;width:94%;top:26%}
+  .hero {--copy-top:26%;height:648px}
+  .hero-copy {left:3%;width:94%}
   .tag {font-size:17px}
   .primary a,.dl>.btn {font-size:14px}
   #groups button {font-size:14px;padding:0 .5em}

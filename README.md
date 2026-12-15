@@ -32,4 +32,6 @@
 
 ### 主页发布
 
+更新主页素材时，保留 `docs/home.js` 手选的 5 组 30 张牌。发布脚本只把网页版解压到 `play/`，不从游戏包同步图鉴。
+
 合并主页工作流后，在本公开仓库 Settings → Pages → Source 一次性选择 GitHub Actions，再从 main 手动运行 Publish homepage。首次可先部署纯下载主页。上游发布或更新任一平台的正式包后，向本仓库发送 web-release-ready repository_dispatch（使用有权限的跨仓库凭据），或手动重跑主页工作流。仅上传或替换附件不会可靠触发部署，使用 GITHUB_TOKEN 产生的发布事件也可能不触发后续工作流。每次部署都读取本仓库 main 和公开稳定 Release，按平台选择最近一次含对应附件的版本。缺少附件时隐藏对应下载入口，网页版解压到 play/。iOS TestFlight 入口直接使用 Apple 公开邀请链接。重发后同样需要触发部署。
