@@ -16,6 +16,18 @@
 </head>
 <body>
 <header class="hero">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <!-- 与游戏 shaders/lobby_print.gdshader 的印刷色一致，P = PIGMENT_STRENGTH = 0.50。
+         Y = 0.299R + 0.587G + 0.114B，墨 = (0.115, 0.130, 0.120)，纸 = (0.965, 0.945, 0.910)。
+         逐通道展开为 墨 + (纸 - 墨 - P) × Y + P × RGB，保留原透明度。 -->
+    <filter id="lobby-print" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix values="
+        0.604650 0.205450 0.039900 0 0.115
+        0.094185 0.684905 0.035910 0 0.130
+        0.086710 0.170230 0.533060 0 0.120
+        0        0        0        1 0"/>
+    </filter>
+  </svg>
   <picture>
     <source media="(max-width: 760px)" srcset="img/hero_s.webp">
     <img src="img/hero.webp" alt="" width="1672" height="941" fetchpriority="high">
