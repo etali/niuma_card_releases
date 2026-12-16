@@ -33,7 +33,10 @@ def build(destination, assets, web_zip):
     shutil.copytree(Path(__file__).resolve().parent.parent / "docs", destination)
     page = destination / "index.html"
     html = page.read_bytes().decode("utf-8")
-    for name in ("home.css", "home.js", "img/hero.webp", "img/hero_s.webp", "img/title.webp"):
+    for name in (
+        "home.css", "home.js", "img/hero.webp", "img/hero_s.webp", "img/title.webp",
+        "img/play.mp4", "img/poster.webp", "img/android.mp4", "img/android_poster.webp",
+    ):
         version = sha256((destination / name).read_bytes()).hexdigest()[:12].upper()
         html = html.replace(name, f"{name}?v={version}")
 
