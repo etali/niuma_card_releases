@@ -1,7 +1,9 @@
 import json
 import sys
 
-PACKAGES = {"niuma.dmg", "niuma.zip", "niuma.apk", "niuma-taptap.apk", "niuma-web.zip"}
+# 牛马牌的五个包，加上牛马打转的两个。新游戏的安装包文件名加在这里。
+PACKAGES = {"niuma.dmg", "niuma.zip", "niuma.apk", "niuma-taptap.apk", "niuma-web.zip",
+            "niuma-battle.apk", "niuma-battle.dmg"}
 
 
 def select_assets(pages):

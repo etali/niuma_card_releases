@@ -31,14 +31,20 @@ def build(destination, assets, web_zip):
         raise ValueError("Web 包与附件清单不匹配")
 
     shutil.copytree(Path(__file__).resolve().parent.parent / "docs", destination)
-    page = destination / "index.html"
-    html = page.read_bytes().decode("utf-8")
-    for name in (
-        "home.css", "home.js", "img/hero.webp", "img/hero_s.webp", "img/title.webp",
-        "img/play.mp4", "img/poster.webp", "img/android.mp4", "img/android_poster.webp",
-    ):
-        version = sha256((destination / name).read_bytes()).hexdigest()[:12].upper()
-        html = html.replace(name, f"{name}?v={version}")
+    link = ""
+    if web:
+        extract_web(web_zip, destination / "play")
+        tag = escape(web["tag"])
+        link = (f'<a class="btn alt" href="./play/" data-version="{tag}" aria-description="{tag}">'
+                '&#27983;&#35272;&#22120;&#35797;&#29609;</a>')
+
+    def versioned(match):
+        # 给页面引用的本地文件加内容指纹，换了文件浏览器才重新取。
+        target = destination / match[2]
+        if not target.is_file():
+            return match[0]
+        version = sha256(target.read_bytes()).hexdigest()[:12].upper()
+        return f'{match[1]}="{match[2]}?v={version}"'
 
     def download(match):
         asset = assets.get(match[1])
@@ -47,14 +53,12 @@ def build(destination, assets, web_zip):
         url, tag = escape(asset["url"]), escape(asset["tag"])
         return f'<a href="{url}" data-version="{tag}" aria-description="{tag}"' + match[0][2:]
 
-    html = re.sub(r'<a\b[^>]* data-asset="([^"]+)"[^>]*>.*?</a>', download, html, flags=re.S)
-    link = ""
-    if web:
-        extract_web(web_zip, destination / "play")
-        tag = escape(web["tag"])
-        link = (f'<a class="btn alt" href="./play/" data-version="{tag}" aria-description="{tag}">'
-                '&#27983;&#35272;&#22120;&#35797;&#29609;</a>')
-    page.write_bytes(html.replace("<!-- browser-play -->", link).encode("utf-8"))
+    # 列表页和每款游戏的主页都在 docs 根目录，逐页处理。
+    for page in sorted(destination.glob("*.html")):
+        html = page.read_bytes().decode("utf-8")
+        html = re.sub(r'\b(src|srcset|href|poster)="((?:img/)?[A-Za-z0-9_/-]+\.(?:css|js|webp|mp4|png|jpg))"', versioned, html)
+        html = re.sub(r'<a\b[^>]* data-asset="([^"]+)"[^>]*>.*?</a>', download, html, flags=re.S)
+        page.write_bytes(html.replace("<!-- browser-play -->", link).encode("utf-8"))
     (destination / ".nojekyll").touch()
 
 
