@@ -15,13 +15,121 @@
 <link rel="stylesheet" href="games.css?v=694257ADE85E">
 </head>
 <body class="hub">
-<header class="hub-head">
-  <p class="stamp">etali 的游戏</p>
-  <h1><span>上班的事，</span><span>下了班接着玩。</span></h1>
-  <p class="lead">都是关于打工的小游戏，免费，不用注册。挑一个开始。</p>
+<header id="niuma-film" aria-label="牛马动画短片">
+  <div class="cinema">
+    <div class="projection">
+      <video controls playsinline muted autoplay preload="auto" width="1920" height="1080"
+             aria-label="牛马动画短片《你替我加班》" src="https://github.com/etali/niuma_card_releases/releases/download/niuma-film/niuma-135567ccc16e2601.mp4"></video>
+      <button class="screen-action" type="button" hidden>播放短片</button>
+      <a class="film-fallback" href="https://github.com/etali/niuma_card_releases/releases/download/niuma-film/niuma-135567ccc16e2601.mp4" hidden>打开短片 MP4 ↗</a>
+    </div>
+    <div class="transport" hidden>
+      <button type="button" class="play-film" aria-label="播放">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-icon" d="M5 3 21 12 5 21Z"/><path class="pause-icon" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+      </button>
+      <input class="timeline" type="range" min="0" max="1" value="0" step="0.05" aria-label="短片进度">
+      <span class="time"></span>
+      <button type="button" class="sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/>
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path class="mute-icon" d="m17 10 5 5m0-5-5 5"/><path class="audio-icon" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+          </g>
+        </svg><span>开启声音</span>
+      </button>
+      <button type="button" class="enlarge" aria-label="全屏">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.3" d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg>
+      </button>
+    </div>
+  </div>
 </header>
-
-<main class="wrap">
+<style>
+  .hub{background:#151023;color:#fff4db;--gold:#ffdf49}
+  #niuma-film{background:linear-gradient(115deg,#23123170,#0c102ee6),repeating-linear-gradient(130deg,#231930 0 3px,#151122 3px 13px);border-bottom:1px solid #ffffff19}
+  #niuma-film [hidden]{display:none}
+  .cinema{width:min(100%,143vh,1920px);width:min(100%,143svh,1920px);margin:auto;background:#0b0813;box-shadow:0 12px 58px #09071980}
+  .projection{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:#120d23}
+  .projection video{width:100%;height:100%;object-fit:contain;cursor:pointer}
+  .projection :is(.screen-action,.film-fallback){position:absolute;background:var(--gold);color:#110b28;border:3px solid #110b28;border-radius:6px;box-shadow:4px 4px #fc3059;padding:.6em 1.4em;font-size:clamp(16px,1.6vw,22px);font-weight:900;transform:rotate(-3deg)}
+  .transport{height:56px;display:flex;align-items:center;padding:0 12px;gap:12px;color:#fffbef;background:#100c1e}
+  .transport button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px}
+  .transport button:hover{color:var(--gold)}
+  .transport svg{width:22px;height:22px;fill:currentColor}
+  .transport .sound{gap:7px;white-space:nowrap;font-size:14px;font-weight:700;color:var(--gold);padding:0 6px}
+  .transport .time{font:600 13px ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .transport .timeline{appearance:none;min-width:20px;flex:1;background:linear-gradient(to right,#01efd4 var(--played,0%),#493d5f var(--played,0%)) center/100% 4px no-repeat;accent-color:#00ebd2;cursor:pointer;height:36px;margin:0}
+  .timeline::-webkit-slider-thumb{appearance:none;width:13px;height:13px;background:#fff3b1;border-radius:100%}
+  .timeline::-moz-range-thumb{width:13px;height:13px;background:#fff3b1;border-radius:100%;border:0}
+  .play-film:not(.running) .pause-icon,.running .play-icon,.sound:not(.audible) .audio-icon,.audible .mute-icon{display:none}
+  .cinema:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#060408;width:100%;height:100%}
+  .cinema:fullscreen .projection{height:calc(100% - 56px);aspect-ratio:auto;display:block}
+  .cinema:fullscreen :is(.screen-action,.film-fallback){top:44%;left:50%;transform:translateX(-50%)}
+  .hub #series{padding-top:clamp(30px,4vw,70px)}
+  .hub #series h1{width:auto;display:flex;align-items:center;justify-content:center;gap:14px;font-size:clamp(29px,3.8vw,52px);line-height:1.28;margin:0 auto clamp(26px,3vw,48px);font-weight:950;transform:skew(-8deg);letter-spacing:.04em}
+  #series h1:before,#series h1:after{content:"";width:clamp(28px,5vw,81px);height:.33em;background:repeating-linear-gradient(115deg,#ff3159 0 .11em,transparent .11em .2em)}
+  .hub #series .game{box-shadow:0 6px 0 #090717,0 16px 35px #0b042960}
+  .hub footer{color:#d8d1df}
+  @media(max-width:640px){.transport{padding:0 3px;height:50px;gap:4px}.transport .time{font-size:11px}.transport .sound{font-size:12px;gap:4px}.transport svg{width:19px;height:19px}.hub .games{gap:32px}}
+</style>
+<script>
+(() => {
+  const box = document.querySelector('#niuma-film .cinema')
+  const get = selector => box.querySelector(selector)
+  const video = get('video'), play = get('.play-film'), sound = get('.sound')
+  const overlay = get('.screen-action'), slider = get('.timeline'), full = get('.enlarge')
+  const bar = get('.transport'), fallback = get('.film-fallback')
+  const stamp = seconds => Math.floor(seconds/60) + ':' + String(Math.floor(seconds%60)).padStart(2,'0')
+  function progress() {
+    if (!Number.isFinite(video.duration) || !video.duration) return
+    slider.max = video.duration
+    slider.value = video.currentTime
+    slider.style.setProperty('--played', (100*video.currentTime/video.duration) + '%')
+    const time = stamp(video.currentTime) + ' / ' + stamp(video.duration)
+    slider.setAttribute('aria-valuetext',time)
+    get('.time').textContent = time
+  }
+  function update() {
+    const running = !video.paused && !video.ended
+    play.classList.toggle('running',running)
+    play.setAttribute('aria-label',running ? '暂停' : '播放')
+    overlay.hidden = running || !!video.error
+    overlay.textContent = video.ended ? '重新播放' : '播放短片'
+    sound.classList.toggle('audible',!video.muted)
+    get('.sound span').textContent = video.muted ? '开启声音' : '静音'
+    fallback.hidden = !video.error
+    bar.hidden = !!video.error
+  }
+  function start() {
+    const promise = video.play()
+    if (promise) promise.catch(update)
+  }
+  function toggle() {
+    if (video.paused || video.ended) start()
+    else video.pause()
+  }
+  play.onclick = overlay.onclick = video.onclick = toggle
+  sound.onclick = () => {
+    video.muted = !video.muted
+    if (!video.muted && video.paused) start()
+  }
+  slider.oninput = () => { if (Number.isFinite(video.duration)) video.currentTime = +slider.value }
+  full.hidden = !(box.requestFullscreen && document.fullscreenEnabled) && !video.webkitEnterFullscreen
+  full.onclick = async () => {
+    if (document.fullscreenElement === box) await document.exitFullscreen()
+    else if (document.fullscreenEnabled && box.requestFullscreen) await box.requestFullscreen()
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen()
+  }
+  document.addEventListener('fullscreenchange', () => full.setAttribute('aria-label',document.fullscreenElement === box ? '退出全屏' : '全屏'))
+  for (const event of ['timeupdate','durationchange','loadedmetadata']) video.addEventListener(event,progress)
+  for (const event of ['error','play','playing','pause','volumechange','ended']) video.addEventListener(event,update)
+  video.muted = true
+  video.controls = false
+  progress()
+  update()
+  if (!video.error) start()
+})()
+</script>
+<main class="wrap" id="series">
+  <h1>牛马系列游戏</h1>
   <!-- 每款游戏一张票。加新游戏：复制一个 <a class="game">…</a>，换链接、封面、名字和三行字；
        再照 niuma-battle.html 做一页游戏主页。封面用 16:9 的图。 -->
   <div class="games">
