@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 272">
+  <title>你替我加班！</title>
+  <defs>
+    <g id="top" transform="translate(26 14) skewX(-10)" fill-rule="evenodd">
+      <!-- 你 -->
+      <path d="M21 1 40 4 29 28 28 99H10l2-48-11 9L0 39Q13 24 21 1ZM49 0l19 2-4 13 43-3-9 34-17 1 4-16-28 2-9 15-18-5Q42 25 49 0ZM59 38l19-2-1 51Q76 100 53 100l-6-17 10-1q2 0 2-2ZM40 49l17 4-12 30-16-5ZM80 53l16-4 10 28-18 5Z"/>
+      <!-- 替 -->
+      <path transform="translate(110)" d="M19 2 36 1v8l13-1v11l-14 1-1 5 16-1v12H38l10 7q12-4 16-9l-12 1V23l16-1 1-4-16 1V7l16-1V0l17-1v7l14-1-1 12H85v5l18-1-1 12-14 1 18 7-7 14-8-4-1 48H71v-4l-40 1v4H12l1-47-7 4-6-14 13-6H2V26l16-1 1-4H5V10l14-1ZM19 52l20-1-13-6ZM57 50l28-1-10-8-9 7ZM32 63v5l40-1v-5Zm0 16v5l40-1v-5Z"/>
+      <!-- 我 -->
+      <path transform="translate(221)" d="M5 8 48 1l4 14-14 3v11l18-1-2-27 19-1 1 27 30-2-1 16-27 1 3 12 8-12 16 8q-7 12-17 19l5 8 3-12 15 7q-3 26-14 26-13 0-23-17L49 94l-10-15 25-14-6-22-20 1v10l15-4 1 16-16 5v16q0 15-30 12L3 83h15q2 0 2-3v-6l-17 4-3-17 20-4V45L1 46V31l19-1v-9L9 23ZM78 8l13-8 13 16-15 9Z"/>
+    </g>
+    <g id="bottom" transform="translate(24 131) skewX(-10) scale(1.19 1.2)" fill-rule="evenodd">
+      <!-- 加 -->
+      <path d="M22 0h19l-1 17 24-3-4 69q-1 17-29 15l-4-17 12-1q4 0 4-6l2-41-7 1q-2 44-24 66L0 84q16-17 19-48L2 38l1-18 18-1ZM67 10l43-3-1 88H92v-6l-12 1v7H64Zm15 16-1 46 11-1 1-46Z"/>
+      <!-- 班 -->
+      <path transform="translate(116)" d="M4 9 41 7v16H31l-1 16 9-1-1 17-9 1-1 15 10-2-1 13q12-16 12-43l1-38 17-1-1 42q0 38-20 59l-12-11 2-3-35 9-1-18 11-3 1-18H2V41l11-1 1-15-10 1ZM40 27l8 2-4 34-8 2Zm29-3 8 2 5 34-11 2ZM73 7l40-3-1 17-11 1-1 17 10-1-1 17h-9l-1 22 14-1-1 18-52 2 1-17 21-1 1-55-10 1Z"/>
+      <!-- ! -->
+      <path transform="translate(238)" d="M12 7 58-3 28 66 4 69ZM0 77l27-4-6 25-26 3Z"/>
+    </g>
+    <g id="full"><use href="#top"/><use href="#bottom"/></g>
+  </defs>
+  <g stroke-linejoin="round" stroke="#080919" stroke-width="11" fill="#080919">
+    <use href="#full" x="8" y="10"/>
+    <use href="#full"/>
+  </g>
+  <use href="#full" x="6" y="8" fill="#ff3553"/>
+  <use href="#full" fill="#090b1b" stroke="#090b1b" stroke-width="5"/>
+  <use href="#top" fill="#fff8e1"/>
+  <use href="#bottom" fill="#ffdf39"/>
+  <path fill="#ffdc35" d="m360 53 36-39-7 26-22 19zm10 14 43-12-12 16-30 3z"/>
+  <path fill="#04efde" d="m369 87 25 6-4 9-21-10z"/>
+</svg>
