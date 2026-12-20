@@ -45,9 +45,13 @@
 
 主页的美术、网页和演示资源保存在本仓库 `main` 的 [docs](docs/) 目录，组装脚本保存在 [scripts](scripts/)。更新主页时，发布流程按平台选取最新的公开稳定版附件，生成下载入口和 `play/` 网页版。缺少附件时隐藏对应入口。
 
-站点结构：`docs/index.html` 是游戏列表，每款游戏一页（`niuma-card.html`、`niuma-battle.html`），共用 `home.css` 和 `games.css`。加一款新游戏要做三件事：
+`docs/index.html` 使用 `games.css` 和 `hub.js`。主页发布时，工作流将 `<header class="hub-head">` 替换为播放器，在紧随其后的 `<main class="wrap">` 内插入游戏区标题。保留这两处标记及 `<div class="games">`。没有短片时，页面只显示游戏入口。选用 `film=keep` 可沿用已发布的短片和首帧，无需重新渲染。
 
-1. 在 `docs/index.html` 的列表里复制一张游戏票，换链接、封面（16:9）和文字。
+每款游戏的 `.scene` 按钮用 `data-start` 和 `data-end` 标记对应镜头的起止秒数。重新剪辑短片时，同步更新这两个值、时间标签和无障碍说明。没有对应镜头的游戏可以省略按钮。
+
+`niuma-card.html` 使用 `home.css` 和 `home.js`，`niuma-battle.html` 使用 `battle.css` 和 `battle.js`。后者的截图与实机录屏取自 H5 版，安装包版本跟随发布清单。
+
+1. 在 `docs/index.html` 的游戏列表里复制一个 `<article>`，换链接、封面（16:9）和文字。
 2. 照 `docs/niuma-battle.html` 新建一页游戏主页，下载按钮写 `data-asset="安装包文件名"`，对应的包还没发布时按钮自动隐藏。
 3. 把安装包文件名加进 `scripts/select-assets.py` 的 `PACKAGES`。
 
