@@ -205,9 +205,8 @@ article:has(.in-scene) { box-shadow: 5px 5px var(--accent), 8px 8px var(--ink) }
 .go span { font-size: 1.3em }
 .game:hover .go, .game:focus-visible .go { background: var(--ink); color: var(--yellow) }
 .game:focus-visible { outline-color: #4935fb; outline-offset: 8px }
-.scene {
+.scene, .taptap {
   position: absolute;
-  left: 3%;
   top: calc(56.25cqw - 14px);
   transform: translateY(-100%) skew(-8deg);
   padding: .38em .9em;
@@ -220,6 +219,15 @@ article:has(.in-scene) { box-shadow: 5px 5px var(--accent), 8px 8px var(--ink) }
   background: var(--ink);
   border: 2px solid var(--ink);
 }
+.taptap {
+  right: 3%;
+  min-height: 44px;
+  background: var(--aqua);
+  color: var(--ink);
+  box-shadow: 3px 3px var(--ink);
+}
+.taptap:is(:hover, :focus-visible) { background: var(--yellow) }
+.scene { left: 3% }
 .scene::before { content: ""; border: .42em solid transparent; border-right: 0; border-left: .67em solid var(--accent) }
 .scene span { font: 700 .93em ui-monospace, monospace; color: var(--accent) }
 .scene:is(:hover, :focus-visible, .in-scene) { background: var(--accent); color: var(--ink) }
@@ -236,9 +244,11 @@ footer span { margin-right: auto }
 
 @container (width < 435px) {
   .go { padding: .42em .72em; grid-row: 3 }
+  .genre { grid-column: 2/-1 }
   .caption p { grid-column: 1/-1; margin-bottom: .85em }
   .caption small { line-height: 1.65 }
-  .scene { top: calc(56.25cqw - 10px) }
+  .scene, .taptap { top: calc(56.25cqw - 10px) }
+  .taptap { padding-inline: .65em; gap: .3em }
 }
 @media (max-width: 1060px) {
   :root { --page: 91% }
