@@ -1,89 +1,300 @@
-/* 游戏列表页和各游戏主页共用，叠在 home.css 之上：沿用墨绿桌布、暖纸和切角票。 */
+:root {
+  --ink: #101024;
+  --paper: #fffae8;
+  --yellow: #ffdc38;
+  --red: #ff3655;
+  --aqua: #33f0df;
+  --page: min(89%, 1270px);
+  background: var(--ink);
+  font: 16px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box }
+body.hub {
+  margin: 0;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: var(--ink);
+  color: var(--paper);
+  --gold: var(--yellow);
+  --nav-height: clamp(66px, 5.6vw, 86px);
+}
+h1, h2, p { margin: 0 }
+img, video { display: block; width: 100%; height: auto }
+a { text-decoration: none; color: inherit }
+button { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer }
+:focus-visible { outline: 3px solid var(--aqua); outline-offset: 4px }
+[hidden] { display: none !important }
 
-/* —— 游戏列表页 —— */
-.hub-head {padding:clamp(56px,8vw,120px) 6% clamp(28px,3.5vw,52px)}
-.stamp {
-  display:inline-block;padding:.18em .9em;margin-bottom:1.5em;
-  border:2px solid var(--gold);border-radius:3px;color:var(--gold);
-  font-size:14px;font-weight:800;letter-spacing:.16em;transform:rotate(-2deg);
+nav, .issue, footer { width: var(--page); margin-inline: auto }
+nav, nav a, footer { display: flex; align-items: center }
+nav { gap: clamp(24px, 3vw, 52px); height: var(--nav-height) }
+nav a { min-height: 44px; font-weight: 750; font-size: 15px }
+nav .brand {
+  margin-right: auto;
+  gap: 6px;
+  font-size: clamp(23px, 2vw, 32px);
+  font-weight: 950;
+  letter-spacing: .045em;
+  transform: skew(-9deg);
+  -webkit-text-stroke: .03em;
 }
-.hub-head h1 {
-  width:auto;transform:none;animation:none;
-  font-size:clamp(30px,5vw,64px);font-weight:900;line-height:1.18;letter-spacing:.02em;text-wrap:balance;
+.brand img { width: 2.3em }
+.downloads { gap: 8px; color: var(--yellow) }
+.downloads svg { width: .92em; fill: none; stroke: currentColor; stroke-width: 3 }
+nav a:hover, footer a:hover { color: var(--aqua) }
+
+/* 同一块网点底色延伸到游戏区，分界线从胶片下面切过。 */
+.issue {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  align-items: center;
+  column-gap: 3%;
+  padding-top: clamp(26px, 2.6vw, 42px);
+  clip-path: inset(0 -100vw -1px);
 }
-.hub-head h1 span {display:inline-block}
-.lead {max-width:34em;margin:1.1em auto 0;font-size:clamp(15px,1.35vw,20px);color:#e9e0c8;text-wrap:balance}
-.games {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(22px,3vw,40px);text-align:left}
-.game {
-  display:flex;flex-direction:column;overflow:hidden;
-  border:2px solid var(--ink);border-radius:6px 14px 8px 6px;
-  box-shadow:0 6px 0 #1f2b26,0 20px 30px #10161055;
+.issue::before, .issue::after, .wrap::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--nav-height) 0 0;
+  pointer-events: none;
 }
-.game:nth-child(odd) {transform:rotate(-.6deg)}
-.game:nth-child(even) {transform:rotate(.5deg)}
-.game>img {aspect-ratio:16/9;object-fit:cover;border-bottom:2px solid var(--ink)}
-.game-body {padding:1.15em 1.35em 1.4em}
-.game h2 {font-size:clamp(24px,2.4vw,34px);letter-spacing:.04em}
-.game .pitch {margin:.4em 0 .9em;font-size:1.05em;font-weight:700}
-.game .kind,.game .plats {margin:0;font-size:.86em;line-height:1.7;color:#6a5d50}
+.issue::before {
+  background:
+    radial-gradient(ellipse at 80% 0, #0e516929, transparent 54%),
+    radial-gradient(ellipse at 2% 50%, #46298588, transparent 68%),
+    radial-gradient(circle, #9d9ce621 1px, transparent 1.5px) 0 0/6px 6px,
+    #141432;
+  border-top: 1px solid #f5f0ff2e;
+}
+.issue::after {
+  background: repeating-conic-gradient(from 300deg at 34% 59%, #927af31a 0deg 3deg, transparent 3deg 11deg, #a6b6ff14 11deg 12deg, transparent 12deg 21deg);
+  mask-image: linear-gradient(130deg, black, transparent 54%);
+}
+.cover { text-align: left; padding-left: 4%; padding-bottom: 1% }
+.edition, .jump { display: inline-flex; align-items: center; font-weight: 900; transform: skew(-9deg) }
+.edition { gap: .5em; color: var(--aqua); font-size: clamp(14px, 1.18vw, 18px); letter-spacing: .1em }
+.edition svg { width: 1.4em }
+.edition span { font: bold .94em ui-monospace, monospace; letter-spacing: .02em }
+.edition span::before { content: "/"; margin: 0 .65em 0 .1em; opacity: .55 }
+.title-art { width: 105%; margin: 4% 0 6% -4%; transform: rotate(-5deg) }
+.cover p { font-weight: 650; font-size: clamp(15px, 1.47vw, 22px); letter-spacing: .04em; white-space: nowrap }
+.cover p strong { color: var(--yellow); font-size: 1.12em; font-weight: 950 }
+.jump, .go {
+  border: 3px solid var(--ink);
+  background: var(--yellow);
+  padding: .48em 1em;
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  gap: .5em;
+  letter-spacing: .035em;
+}
+.jump { margin-top: 7%; font-size: clamp(16px, 1.38vw, 21px); box-shadow: 4px 4px 0 var(--red), 6px 6px 0 var(--ink) }
+.jump svg { width: 1.55em }
+.jump span { margin-left: .5em; font: 900 1.3em/1 system-ui }
+.jump:hover { background: var(--aqua) }
+
+/* 播放器由工作流插入。非全屏时保留和游戏封面相同的画框。 */
+body.hub #niuma-film {
+  position: relative;
+  border: 4px solid var(--ink);
+  padding: 4px;
+  background: var(--paper);
+  box-shadow: 7px 8px var(--ink);
+}
+#niuma-film::before, #niuma-film::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 53%;
+  height: 46%;
+  border: 4px solid var(--ink);
+}
+#niuma-film::before { top: -13px; right: -15px; background: var(--aqua); transform: skew(-2deg, 1deg) }
+#niuma-film::after { bottom: -17px; left: -15px; background: var(--red); transform: skew(-3deg, 1deg) }
+.hub #niuma-film .cinema:not(:fullscreen) { width: 100%; box-shadow: none }
+.hub #niuma-film .cinema:not(:fullscreen) .transport { height: 48px; background: var(--ink) }
+.hub .projection :is(.screen-action, .film-fallback) { border-radius: 0 }
+.hub:not(:has(#niuma-film)) :is(.film-link, .cover) { display: none }
+.hub-head { grid-column: 1/-1; text-align: center; padding: 35px 0; font-size: 1.2em }
+.hub-head h1 { color: var(--yellow) }
+
+.wrap {
+  position: relative;
+  grid-column: 1/-1;
+  padding-bottom: clamp(42px, 5vw, 80px);
+}
+.wrap::before {
+  inset: 55px calc(50% - 50vw) 0;
+  border-top: 6px solid var(--ink);
+  background:
+    radial-gradient(circle, #b574241f 1px, transparent 1.5px) 0 0/6px 6px,
+    #fff1cd;
+  transform: skewY(-1.35deg);
+}
+body.hub #series { padding-top: clamp(24px, 2vw, 34px) }
+body.hub #series h1 {
+  position: relative;
+  display: inline-flex;
+  color: var(--ink);
+  background: var(--yellow);
+  border: 4px solid var(--ink);
+  padding: .17em .68em;
+  margin: 0 0 clamp(20px, 1.8vw, 30px);
+  gap: .36em;
+  font-size: clamp(26px, 2.5vw, 38px);
+  font-weight: 950;
+  transform: skew(-12deg) rotate(-1.75deg);
+  box-shadow: 5px 5px var(--ink);
+  -webkit-text-stroke: .035em;
+}
+body.hub #series h1::before, body.hub #series h1::after {
+  width: .67em;
+  height: .7em;
+  background: repeating-linear-gradient(100deg, var(--ink) 0 .14em, transparent .14em .23em);
+}
+#games { scroll-margin-top: 112px }
+.games { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 44px) }
+article {
+  --accent: var(--aqua);
+  position: relative;
+  container-type: inline-size;
+  border: 4px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 6px 7px var(--ink);
+}
+article:nth-child(even) { --accent: var(--yellow) }
+article:has(.in-scene) { box-shadow: 5px 5px var(--accent), 8px 8px var(--ink) }
+.hub .game, body.hub #series .game { display: block; padding: 4px; box-shadow: none }
+.poster { position: relative; aspect-ratio: 16/9; border-bottom: 3px solid var(--ink); overflow: hidden; background: var(--ink) }
+.poster img:first-child { height: 100%; object-fit: cover }
+.wordmark { position: absolute; width: 49%; left: 25%; top: 35%; transform: rotate(-4deg) }
+.caption {
+  display: grid;
+  grid-template-columns: max-content 1fr auto;
+  align-items: center;
+  padding: clamp(16px, 2vw, 28px);
+  column-gap: 12px;
+}
+.caption h2 { display: inline-block; font-weight: 950; font-size: clamp(22px, 2vw, 32px); transform: skew(-8deg); line-height: 1.1; vertical-align: middle }
+.genre {
+  display: inline-block;
+  background: var(--accent);
+  transform: skew(-8deg);
+  justify-self: start;
+  padding: .1em .65em;
+  font-weight: 850;
+  font-size: clamp(12px, .98vw, 15px);
+  vertical-align: middle;
+}
+.caption p, .caption small { grid-column: 1/3 }
+.caption p { margin: .65em 0 .4em; font-weight: 700; font-size: clamp(14px, 1.18vw, 18px) }
+.caption small { color: #62585c; font-size: clamp(12px, .98vw, 15px); text-wrap: balance }
 .go {
-  display:inline-block;margin-top:1.15em;padding:.42em 1em;
-  background:var(--gold);border:2px solid var(--ink);border-radius:4px 8px 5px 4px;
-  box-shadow:0 3px var(--ink);font-weight:800;
+  grid-area: 1/3/4/4;
+  display: flex;
+  align-items: center;
+  margin-right: 5px;
+  transform: skew(-9deg);
+  font-size: clamp(14px, 1.09vw, 17px);
+  font-weight: 900;
 }
-.game:focus-visible {outline:3px solid var(--gold);outline-offset:6px}
-@media (hover:hover) {
-  .game:hover {transform:translateY(-5px) rotate(0deg)}
-  .game:hover .go {background:#ffd98a}
+.go span { font-size: 1.3em }
+.game:hover .go, .game:focus-visible .go { background: var(--ink); color: var(--yellow) }
+.game:focus-visible { outline-color: #4935fb; outline-offset: 8px }
+.scene {
+  position: absolute;
+  left: 3%;
+  top: calc(56.25cqw - 14px);
+  transform: translateY(-100%) skew(-8deg);
+  padding: .38em .9em;
+  display: inline-flex;
+  gap: .55em;
+  align-items: center;
+  font-size: clamp(13px, 1.07vw, 16px);
+  font-weight: 850;
+  color: var(--paper);
+  background: var(--ink);
+  border: 2px solid var(--ink);
 }
-@media (prefers-reduced-motion:no-preference) {
-  .game {transition:transform .18s ease-out}
-}
-.soon {margin:clamp(40px,5vw,72px) auto 0;font-size:14px;color:#c9c2ab}
+.scene::before { content: ""; border: .42em solid transparent; border-right: 0; border-left: .67em solid var(--accent) }
+.scene span { font: 700 .93em ui-monospace, monospace; color: var(--accent) }
+.scene:is(:hover, :focus-visible, .in-scene) { background: var(--accent); color: var(--ink) }
+.scene:is(:hover, :focus-visible, .in-scene) span { color: inherit }
+.scene:is(:hover, :focus-visible, .in-scene)::before { border-left-color: currentColor }
+.hub footer { gap: 12px 26px; flex-wrap: wrap; padding: 28px 0 32px; font-size: 14px }
+footer span { margin-right: auto }
 
-/* —— 游戏主页（niuma-battle.html 这类）—— */
-.crumb {display:block;padding:1.3em 6% 0;text-align:left;font-size:14px;color:#d9d1b8}
-.crumb a {padding:.4em 0}
-.crumb a:hover {text-decoration:underline;text-underline-offset:.28em}
-.intro {
-  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;
-  gap:clamp(28px,5vw,80px);max-width:1100px;width:88%;margin:auto;
-  padding:clamp(36px,5vw,84px) 0 clamp(56px,7vw,110px);
+@media (prefers-reduced-motion: no-preference) {
+  .poster img:first-child { transition: transform .32s ease-out }
+  .game:hover .poster img:first-child { transform: scale(1.035) }
+  .go { transition: color .2s, background .2s }
 }
-.intro-copy {text-align:left}
-.intro-copy>img {width:88px;border-radius:22%;border:2px solid var(--ink);box-shadow:2px 5px #1f2b26;transform:rotate(-5deg)}
-.intro h1 {
-  width:auto;margin:.45em 0 0;transform:none;
-  font-size:clamp(44px,7vw,92px);font-weight:900;line-height:1.05;letter-spacing:.03em;
-  color:#f9e3ae;text-shadow:0 .055em 0 #b9822c,0 .11em 0 var(--ink),0 .2em .3em #10161088;
+
+@container (width < 435px) {
+  .go { padding: .42em .72em; grid-row: 3 }
+  .caption p { grid-column: 1/-1; margin-bottom: .85em }
+  .caption small { line-height: 1.65 }
+  .scene { top: calc(56.25cqw - 10px) }
 }
-.intro .tag {margin:.75em 0 1.1em;font-size:clamp(18px,1.9vw,28px);text-wrap:balance}
-.intro .dl {justify-content:flex-start;margin:0}
-.intro .dl>.btn,.end .dl>.btn {width:auto;min-height:46px;padding:0 1em;font-size:16px}
-/* 安装包还没挂上来时，按钮是隐藏的，这里给一句话。 */
-.dl:not(:has(a[href]))::after {content:"安装包即将上线";font-size:15px;font-weight:700;color:var(--gold)}
-.end .dl:not(:has(a[href]))::after {color:#9e412d}
-.intro .fine,.intro .notice {margin-left:0;margin-right:0;font-size:14px;text-align:left;text-wrap:pretty}
-.intro .fine {margin-top:1.3em}
-.intro .phone {max-width:300px;width:100%;margin:auto;transform:rotate(2deg)}
-.points {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,44px);margin-top:clamp(36px,4vw,60px);text-align:left}
-.points h3 {margin:0 0 .35em;font-size:1.15em;color:#9e412d}
-.points p {margin:0;font-size:.95em}
-.shots {background:var(--desk)}
-.strip {display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.6vw,22px)}
-.strip figure {border-width:4px;border-radius:14px}
-.strip figure:nth-child(odd) {transform:rotate(-1.2deg)}
-.strip figure:nth-child(even) {transform:rotate(1deg) translateY(10px)}
-.strip figcaption {padding:.5em .3em .55em;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700}
-@media(max-width:760px) {
-  .intro {grid-template-columns:1fr;text-align:center}
-  .intro-copy {text-align:center}
-  .intro-copy>img {margin:auto}
-  .intro .dl {justify-content:center}
-  .intro .fine,.intro .notice {text-align:center}
-  .intro-copy {order:1}
-  .intro .phone {grid-row:auto;order:2;max-width:240px}
-  .points {grid-template-columns:1fr}
-  .strip {grid-template-columns:repeat(5,62%);overflow-x:auto;padding:14px 4px 24px;scroll-snap-type:x mandatory}
-  .strip figure {scroll-snap-align:center}
+@media (max-width: 1060px) {
+  :root { --page: 91% }
+  .cover p { letter-spacing: 0; font-size: 1.65vw }
+  .hub #niuma-film .transport { gap: 4px; padding: 0 4px }
+  .hub #niuma-film .time, .hub #niuma-film .sound { font-size: 12px }
+  .games { gap: 20px }
+  .go { padding-inline: .7em }
+}
+@media (max-width: 760px) {
+  :root { --page: min(90%, 575px) }
+  body.hub { --nav-height: 58px }
+  nav { gap: 18px }
+  nav a { font-size: 13px }
+  nav .brand { font-size: 20px; gap: 4px }
+  .issue { display: block; padding-top: 0 }
+  .film-link, .jump { display: none }
+  .cover {
+    display: grid;
+    grid-template-columns: 39% 1fr;
+    align-items: center;
+    column-gap: 5%;
+    padding: 18px 0 24px;
+  }
+  .title-art { grid-row: 1/3; width: 107%; margin: 0 0 0 -3% }
+  .edition { align-self: end; font-size: clamp(13px, 3.3vw, 16px); margin-bottom: .3em }
+  .cover p { align-self: start; font-size: clamp(13px, 3.48vw, 20px) }
+  body.hub #niuma-film { border-width: 3px; padding: 2px; box-shadow: 4px 4px var(--ink) }
+  #niuma-film::before { top: -9px; right: -9px }
+  #niuma-film::after { bottom: -10px; left: -10px }
+  .hub #niuma-film .transport { gap: 2px; padding: 0 1px }
+  .hub #niuma-film .time { font-size: 11px }
+  .hub #niuma-film .sound { gap: 3px; padding: 0 2px }
+  .hub #niuma-film .cinema:not(:fullscreen) .transport { height: 44px }
+  .wrap::before { top: 55px; border-width: 4px; transform: skewY(-2deg) }
+  body.hub #series { padding-top: 32px }
+  body.hub #series h1 { font-size: 23px; border-width: 3px; margin-bottom: 20px; box-shadow: 3px 3px var(--ink) }
+  #games { scroll-margin-top: 85px }
+  .games { grid-template-columns: 1fr; gap: 26px }
+  article { border-width: 3px; box-shadow: 4px 5px var(--ink) }
+  .hub .game, body.hub #series .game { padding: 3px }
+  .hub footer { gap: 12px 18px; font-size: 13px; justify-content: center }
+  footer span { flex-basis: 100%; text-align: center; order: 1 }
+}
+@media (max-width: 390px) {
+  nav { gap: 12px }
+  .downloads { gap: 4px }
+  .cover p { font-size: 3.45vw }
+  .hub #niuma-film .time { display: none }
+  .go { font-size: 13px; padding-inline: .4em; gap: .25em }
+  .caption { padding: 13px }
+}
+@media (max-width: 350px) {
+  nav .brand { font-size: 18px }
+  nav a, .edition { font-size: 12px }
+  .downloads svg { display: none }
+  .caption { padding: 12px 10px }
+  .caption p { font-size: 13px }
 }

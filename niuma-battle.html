@@ -3,93 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101024">
 <title>牛马打转 · 一根手指走位，割草打穿五层职场</title>
-<meta name="description" content="《牛马打转》：拖动走位、自动开火的俯视角割草闯关。连闯五关，从格子间一路打到硅基帝国。">
-<meta property="og:title" content="牛马打转">
-<meta property="og:description" content="拖动走位、自动开火的俯视角割草闯关。连闯五关，从格子间一路打到硅基帝国。">
+<meta name="description" content="《牛马打转》是一款单机割草闯关游戏。拖动走位，武器自动开火。看 58 秒格子间实机演示，下载安卓版或 macOS 版。">
+<meta property="og:title" content="牛马打转 · 今天准点下班！">
+<meta property="og:description" content="一根手指走位，割草打穿五层职场。从格子间一路打到硅基帝国。">
 <meta property="og:image" content="https://etali.github.io/niuma_card_releases/img/battle/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/battle/favicon.png?v=50CD3E24469C">
-<link rel="apple-touch-icon" href="img/battle/icon.png?v=2FC72402C32D">
-<link rel="stylesheet" href="home.css?v=38D046F342ED">
-<link rel="stylesheet" href="games.css?v=694257ADE85E">
+<link rel="icon" href="img/battle/favicon.png?v=7413C4DC0215">
+<link rel="apple-touch-icon" href="img/battle/icon.png?v=F3FE5F9CFDF9">
+<link rel="stylesheet" href="battle.css?v=351EAF4DAAB6">
+<script src="battle.js?v=A68F1B694139" defer></script>
 </head>
-<body class="game-page">
-<nav class="crumb"><a href="./"><span aria-hidden="true">←</span> etali 的全部游戏</a></nav>
+<body>
+  <nav class="wrap nav" aria-label="游戏导航">
+    <a class="back" href="index.html#games"><span aria-hidden="true">←</span> 牛马系列游戏</a>
+    <a href="#play">实机演示</a>
+    <a href="#shots">游戏截图</a>
+  </nav>
 
-<header class="intro">
-  <div class="intro-copy">
-    <img src="img/battle/icon.png?v=2FC72402C32D" width="192" height="192" alt="">
-    <h1>牛马打转</h1>
-    <p class="tag">一根手指走位，割草打穿五层职场。</p>
-    <div class="dl">
-      <a href="https://github.com/etali/niuma_card_releases/releases/download/niuma-battle-v1.0/niuma-battle.apk" data-version="niuma-battle-v1.0" aria-description="niuma-battle-v1.0" class="btn" data-asset="niuma-battle.apk">
-        <svg focusable="false" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A9.6 9.6 0 0 0 1.5 17h21a9.6 9.6 0 0 0-4.9-7.5zM7 14.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
-        安卓版
-      </a>
-      <a href="https://github.com/etali/niuma_card_releases/releases/download/niuma-battle-v1.0/niuma-battle.dmg" data-version="niuma-battle-v1.0" aria-description="niuma-battle-v1.0" class="btn" data-asset="niuma-battle.dmg">
-        <svg focusable="false" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.4-4.2zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
-        macOS 版
-      </a>
-    </div>
-    <p class="fine">免费 · 单机 · 不用联网和登录 · 一局十来分钟</p>
-    <p class="notice">手机竖屏、电脑横屏都能玩。TapTap 版正在审核。</p>
-  </div>
-  <figure class="phone">
-    <video src="img/battle/play.mp4?v=20E12FEC4184" poster="img/battle/poster.webp?v=D19188B5162B" muted playsinline loop controls preload="none" aria-label="第二关会议室的实机画面，28 秒：主角在怪群里走位，甩锅和激光笔自动攻击，关底 Boss 画饼老板出场并被打倒。"></video>
-  </figure>
-</header>
-
-<main>
-  <section class="paper" aria-labelledby="how-title">
-    <div class="wrap">
-      <h2 id="how-title">拖着走，剩下的交给武器</h2>
-      <p>武器会自己开火。你只管走位，再决定每次升级拿什么。</p>
-      <div class="points">
-        <div>
-          <h3>升职加薪，三选一</h3>
-          <p>打倒敌人攒经验，每升一级挑一样：把甩锅升满，或者再添一把画大饼、激光笔、键盘侠。</p>
-        </div>
-        <div>
-          <h3>18:00，老板堵门</h3>
-          <p>一趟连闯五关：格子间、会议室、总裁办、数据中心、硅基帝国。每关熬到下班点，先打跑堵门的 Boss。</p>
-        </div>
-        <div>
-          <h3>倒下重来，工资留下</h3>
-          <p>中途倒下要从第一关再来，攒下的工资可以买永久加成，或者换个人上班。八位打工人各有一手。</p>
-        </div>
+  <main>
+    <header class="wrap hero">
+      <div class="headline">
+        <h1>牛马<span>打转</span></h1>
+        <p>一根手指走位，<br>割草打穿五层职场！</p>
       </div>
-    </div>
-  </section>
-
-  <section class="shots" aria-labelledby="shots-title">
-    <div class="wrap">
-      <h2 id="shots-title">五层职场，一层比一层难缠</h2>
-      <p>下面都是游戏里的实际画面。</p>
-      <div class="strip">
-        <figure><img src="img/battle/shot02.webp?v=204227491453" width="540" height="960" alt="格子间：主角被盖章领导追着打" loading="lazy"><figcaption>格子间 · 盖章领导</figcaption></figure>
-        <figure><img src="img/battle/shot01.webp?v=17ADEBAE581B" width="540" height="960" alt="会议室：画饼老板扔出大饼，连击数 266" loading="lazy"><figcaption>会议室 · 画饼老板</figcaption></figure>
-        <figure><img src="img/battle/shot03.webp?v=EDA0BC377848" width="540" height="960" alt="总裁办：霸道总裁出场" loading="lazy"><figcaption>总裁办 · 霸道总裁</figcaption></figure>
-        <figure><img src="img/battle/shot04.webp?v=60129955A036" width="540" height="960" alt="数据中心：成群的机器人和 AI 大魔王" loading="lazy"><figcaption>数据中心 · AI 大魔王</figcaption></figure>
-        <figure><img src="img/battle/shot05.webp?v=791DD2C01BB1" width="540" height="960" alt="硅基帝国：帝国增援抵达" loading="lazy"><figcaption>硅基帝国</figcaption></figure>
+      <div class="art">
+        <img src="img/battle/clash.webp?v=9D0F2201D9BF" alt="17:59，卷王掀起办公桌，挡住盖章领导迎面砸下的红章。" width="1600" height="900" fetchpriority="high">
       </div>
+      <div class="download">
+        <div class="dl">
+          <a href="https://github.com/etali/niuma_card_releases/releases/download/niuma-battle-v1.0/niuma-battle.apk" data-version="niuma-battle-v1.0" aria-description="niuma-battle-v1.0" class="btn" data-asset="niuma-battle.apk">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A9.6 9.6 0 0 0 1.5 17h21a9.6 9.6 0 0 0-4.9-7.5zM7 14.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+            安卓下载
+          </a>
+          <a href="https://github.com/etali/niuma_card_releases/releases/download/niuma-battle-v1.0/niuma-battle.dmg" data-version="niuma-battle-v1.0" aria-description="niuma-battle-v1.0" class="btn mac" data-asset="niuma-battle.dmg">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.4-4.2zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+            macOS 下载
+          </a>
+        </div>
+        <p><span class="version">v1.0</span> · 免费单机 · 一局十来分钟</p>
+      </div>
+      <figure class="demo" id="play">
+        <figcaption><strong>H5 实机</strong><span>格子间 · 58 秒 · 无声</span></figcaption>
+        <video src="img/battle/play.mp4?v=B96C4C8CDF88" poster="img/battle/poster.webp?v=C05E4AD3C36F" width="720" height="1280" muted playsinline loop controls preload="none" aria-label="H5 版格子间实机演示，58 秒无声。卷王躲开红章，打败盖章领导后结算。">
+          <a href="img/battle/play.mp4?v=B96C4C8CDF88">查看 58 秒实机演示</a>
+        </video>
+      </figure>
+    </header>
+
+    <section class="gallery" id="shots" aria-labelledby="shots-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">H5 版游戏截图</p>
+            <h2 id="shots-title"><em>18:00</em>，老板堵门！</h2>
+          </div>
+          <p>拖动走位，武器自动开火。升级三选一，<br>是把甩锅升满，还是添一支激光笔？</p>
+        </div>
+        <ol class="strip">
+          <li><a href="img/battle/shot01.webp?v=CC7BC76CA66B"><img src="img/battle/shot01.webp?v=CC7BC76CA66B" width="720" height="1280" alt="格子间里，盖章领导举着大红章追赶卷王。" loading="lazy"><span>格子间 · 盖章领导</span></a></li>
+          <li><a href="img/battle/shot03.webp?v=1FB7FC0875CC"><img src="img/battle/shot03.webp?v=1FB7FC0875CC" width="720" height="1280" alt="会议室里打出 403 连击，进入暴走模式。" loading="lazy"><span>会议室 · 暴走连击</span></a></li>
+          <li><a href="img/battle/shot04.webp?v=14F039C74288"><img src="img/battle/shot04.webp?v=14F039C74288" width="720" height="1280" alt="总裁办里，两道红色激光扫过围上来的敌人。" loading="lazy"><span>总裁办 · 激光笔</span></a></li>
+          <li><a href="img/battle/shot02.webp?v=0B75A3D9444E"><img src="img/battle/shot02.webp?v=0B75A3D9444E" width="720" height="1280" alt="数据中心里，戴墨镜的画饼老板举着一张大饼。" loading="lazy"><span>数据中心 · 画饼老板</span></a></li>
+          <li><a href="img/battle/shot05.webp?v=9DED1C5CEF3C"><img src="img/battle/shot05.webp?v=9DED1C5CEF3C" width="720" height="1280" alt="科学家在硅基帝国迎战成群的机器。" loading="lazy"><span>硅基帝国 · 科学家</span></a></li>
+          <li><a href="img/battle/shot06.webp?v=A8A43640CC2E"><img src="img/battle/shot06.webp?v=A8A43640CC2E" width="720" height="1280" alt="升级时可以选择激光笔、画大饼或摸鱼。" loading="lazy"><span>升职加薪 · 三选一</span></a></li>
+          <li><a href="img/battle/shot07.webp?v=35AD12A9F207"><img src="img/battle/shot07.webp?v=35AD12A9F207" width="720" height="1280" alt="八位打工人的自带武器和特长，当前选择了卷王。" loading="lazy"><span>选角色 · 八位打工人</span></a></li>
+          <li><a href="img/battle/shot08.webp?v=260609777DD8"><img src="img/battle/shot08.webp?v=260609777DD8" width="720" height="1280" alt="闯关路线图上前四关已下班，第五关将迎战硅基皇帝。" loading="lazy"><span>闯关路线 · 最终决战</span></a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap finish" aria-labelledby="last-call">
+      <img src="img/battle/icon.png?v=F3FE5F9CFDF9" width="112" height="112" alt="" loading="lazy">
+      <div>
+        <h2 id="last-call">今天谁去上班？</h2>
+        <p>倒下了，工资照拿。攒够了就换个人再战。</p>
+      </div>
+      <div class="download">
+        <div class="dl">
+          <a href="https://github.com/etali/niuma_card_releases/releases/download/niuma-battle-v1.0/niuma-battle.apk" data-version="niuma-battle-v1.0" aria-description="niuma-battle-v1.0" class="btn" data-asset="niuma-battle.apk">安卓下载</a>
+          <a href="https://github.com/etali/niuma_card_releases/releases/download/niuma-battle-v1.0/niuma-battle.dmg" data-version="niuma-battle-v1.0" aria-description="niuma-battle-v1.0" class="btn mac" data-asset="niuma-battle.dmg">macOS 下载</a>
+        </div>
+        <p>安装包 <span class="version">v1.0</span> · 演示画面来自 H5 版</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a href="index.html#games">全部游戏</a>
+    <a href="https://github.com/etali/niuma_card_releases/releases">更新说明</a>
+    <a href="https://github.com/etali/niuma_card_releases/issues">反馈问题</a>
+  </footer>
+
+  <dialog id="viewer" aria-label="游戏截图大图">
+    <div class="viewer-bar">
+      <button type="button" data-step="-1" aria-label="上一张">←</button>
+      <p aria-live="polite" aria-atomic="true"></p>
+      <button type="button" data-step="1" aria-label="下一张">→</button>
+      <button type="button" id="close" aria-label="关闭大图" autofocus>×</button>
     </div>
-  </section>
-</main>
-
-<section class="end paper" aria-labelledby="last-call">
-  <img src="img/battle/icon.png?v=2FC72402C32D" width="192" height="192" alt="" loading="lazy">
-  <h2 id="last-call">今天谁去上班？</h2>
-  <div class="dl">
-    <a href="https://github.com/etali/niuma_card_releases/releases/download/niuma-battle-v1.0/niuma-battle.apk" data-version="niuma-battle-v1.0" aria-description="niuma-battle-v1.0" class="btn" data-asset="niuma-battle.apk">安卓版</a>
-    <a href="https://github.com/etali/niuma_card_releases/releases/download/niuma-battle-v1.0/niuma-battle.dmg" data-version="niuma-battle-v1.0" aria-description="niuma-battle-v1.0" class="btn alt" data-asset="niuma-battle.dmg">macOS 版</a>
-  </div>
-</section>
-
-<footer>
-  <a href="./">全部游戏</a>
-  <a href="https://github.com/etali/niuma_card_releases/releases">更新说明</a>
-  <a href="https://github.com/etali/niuma_card_releases/issues">反馈问题</a>
-</footer>
+    <img src="img/battle/shot01.webp?v=CC7BC76CA66B" width="720" height="1280" alt="">
+  </dialog>
 </body>
 </html>

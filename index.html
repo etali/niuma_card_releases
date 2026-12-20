@@ -3,28 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>etali 的游戏 · 牛马牌、牛马打转</title>
-<meta name="description" content="etali 做的游戏都在这里：卡牌对战《牛马牌》、割草闯关《牛马打转》。免费下载或在线试玩。">
-<meta property="og:title" content="etali 的游戏">
-<meta property="og:description" content="卡牌对战《牛马牌》、割草闯关《牛马打转》。免费下载或在线试玩。">
+<meta name="theme-color" content="#11112a">
+<title>牛马宇宙 · 牛马牌与牛马打转 | etali</title>
+<meta name="description" content="看牛马动画短片《你替我加班》，再进游戏。打出一手牛马牌，或在牛马打转里掀桌突围。">
+<meta property="og:title" content="牛马宇宙 · 牛马牌与牛马打转">
+<meta property="og:description" content="卷王按下克隆键，1,024 个分身只领到一份工资。看短片，玩牛马系列游戏。">
 <meta property="og:image" content="https://etali.github.io/niuma_card_releases/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/favicon.png?v=528842E26426">
+<link rel="icon" href="img/niuma.svg">
 <link rel="apple-touch-icon" href="img/launcher.png?v=FC4F12A2C935">
-<link rel="stylesheet" href="home.css?v=38D046F342ED">
-<link rel="stylesheet" href="games.css?v=694257ADE85E">
+<link rel="stylesheet" href="games.css?v=FD157967704D">
+<script defer src="hub.js?v=B46E9601E3B5"></script>
 <link rel="preconnect" href="https://github.com">
 <link rel="preconnect" href="https://release-assets.githubusercontent.com">
-<link rel="preload" as="image" fetchpriority="high" href="img/niuma-4b9f99266c6df054.jpg">
+<link rel="preload" as="image" fetchpriority="high" href="img/niuma-957d97100b17ae0a.jpg">
 </head>
 <body class="hub">
-<header id="niuma-film" aria-label="牛马动画短片">
+<nav aria-label="主导航">
+  <a class="brand" href="#top"><img src="img/niuma.svg" width="66" height="48" alt="">牛马宇宙</a>
+  <a href="#niuma-film" class="film-link">动画短片</a>
+  <a href="#games">系列游戏</a>
+  <a class="downloads" href="https://github.com/etali/niuma_card_releases/releases">全部下载
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg>
+  </a>
+</nav>
+
+<div class="issue">
+  <div class="cover">
+    <div class="edition">
+      <svg viewBox="0 0 28 24" aria-hidden="true"><path fill="currentColor" d="M2 10h24v13H2zm9 2v9l8-4.5zM1 9 0 4l4-.7L8 8zm10-1.5-4-4.7 5-.8 4 4.6zm8-1.3-4-4.8 5-.8 4 4.8z" fill-rule="evenodd"/></svg>
+      动画短片 <span>00:30</span>
+    </div>
+    <img class="title-art" src="img/overtime.svg" width="416" height="272" alt="你替我加班！">
+    <p><strong>1,024</strong> 个分身，只发<strong>一份</strong>工资。</p>
+    <a class="jump" href="#games">
+      <svg viewBox="0 0 32 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 3h14c5 0 6 5 8 14 1 6-5 7-10 0H11C6 24 0 23 1 17 3 8 4 3 9 3ZM8 7v3H5v2h3v3h2v-3h3v-2h-3V7zm15 3a1.6 1.6 0 1 0 3 0 1.6 1.6 0 1 0-3 0zm-4 3a1.6 1.6 0 1 0 3 0 1.6 1.6 0 1 0-3 0Z"/></svg>
+      去玩游戏 <span aria-hidden="true">↓</span>
+    </a>
+  </div>
+  <!-- 发布时由签名仓库用播放器替换这个 header，并在 main 内插入系列标题。 -->
+  <header id="niuma-film" aria-label="牛马动画短片">
   <div class="cinema">
     <div class="projection">
       <video controls playsinline muted autoplay preload="auto" width="1920" height="1080"
-             aria-label="牛马动画短片《你替我加班》" poster="img/niuma-4b9f99266c6df054.jpg" src="https://github.com/etali/niuma_card_releases/releases/download/niuma-film/niuma-4b9f99266c6df054.mp4"></video>
+             aria-label="牛马动画短片《你替我加班》" poster="img/niuma-957d97100b17ae0a.jpg" src="https://github.com/etali/niuma_card_releases/releases/download/niuma-film/niuma-957d97100b17ae0a.mp4"></video>
       <button class="screen-action" type="button" hidden>播放短片</button>
-      <a class="film-fallback" href="https://github.com/etali/niuma_card_releases/releases/download/niuma-film/niuma-4b9f99266c6df054.mp4" hidden>打开短片 MP4 ↗</a>
+      <a class="film-fallback" href="https://github.com/etali/niuma_card_releases/releases/download/niuma-film/niuma-957d97100b17ae0a.mp4" hidden>打开短片 MP4 ↗</a>
     </div>
     <div class="transport" hidden>
       <button type="button" class="play-film" aria-label="播放">
@@ -133,35 +157,49 @@
 </script>
 <main class="wrap" id="series">
   <h1>牛马系列游戏</h1>
-  <!-- 每款游戏一张票。加新游戏：复制一个 <a class="game">…</a>，换链接、封面、名字和三行字；
-       再照 niuma-battle.html 做一页游戏主页。封面用 16:9 的图。 -->
-  <div class="games">
-    <a class="game paper" href="niuma-card.html">
-      <img src="img/og.jpg?v=F05B3CBF0BB6" width="1200" height="630" alt="">
-      <div class="game-body">
-        <h2>牛马牌</h2>
-        <p class="pitch">谁先清空待办，谁先下班。</p>
-        <p class="kind">卡牌对战 · 单人闯关、人机、局域网</p>
-        <p class="plats">macOS · Windows · iOS · 安卓 · 浏览器</p>
-        <span class="go">进入游戏主页 <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="game paper" href="niuma-battle.html">
-      <img src="img/battle/cover.webp?v=78CFCE8FB883" width="1280" height="720" alt="">
-      <div class="game-body">
-        <h2>牛马打转</h2>
-        <p class="pitch">一根手指走位，割草打穿五层职场。</p>
-        <p class="kind">俯视角割草 · Roguelike 闯关</p>
-        <p class="plats">安卓 · macOS · TapTap</p>
-        <span class="go">进入游戏主页 <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
+  <div id="games">
+    <div class="games">
+      <article>
+        <a class="game" href="niuma-card.html">
+          <div class="poster">
+            <img src="img/hero.webp?v=9B9D645504FA" width="1672" height="941" alt="">
+            <img class="wordmark" src="img/title.webp?v=AE06CC3F9BE6" width="768" height="256" alt="">
+          </div>
+          <div class="caption">
+            <h2>牛马牌</h2><span class="genre">卡牌对战</span>
+            <p>谁先清空待办，谁先下班。</p>
+            <small>浏览器 · 安卓 · iOS · macOS · Windows</small>
+            <span class="go">游戏主页 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <button hidden class="scene" type="button" data-start="6.25" data-end="11.75" aria-controls="niuma-film" aria-label="回看短片第 6 秒的克隆舱" title="回看短片里的克隆舱">
+          <span>00:06</span> 克隆舱
+        </button>
+      </article>
+      <article>
+        <a class="game" href="niuma-battle.html">
+          <div class="poster">
+            <img src="img/battle/cover.webp?v=64D94B7CBBCF" width="1440" height="810" alt="">
+          </div>
+          <div class="caption">
+            <h2>牛马打转</h2><span class="genre">割草闯关</span>
+            <p>一根手指走位，掀桌打穿五层职场。</p>
+            <small>安卓 · macOS</small>
+            <span class="go">游戏主页 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <button hidden class="scene" type="button" data-start="19.5" data-end="22.5" aria-controls="niuma-film" aria-label="回看短片第 19 秒的甩锅风暴" title="回看短片里的甩锅风暴">
+          <span>00:19</span> 甩锅风暴
+        </button>
+      </article>
+    </div>
   </div>
-  <p class="soon">还有新游戏在做，做完会放在这里。</p>
 </main>
+</div>
 
 <footer>
-  <a href="https://github.com/etali/niuma_card_releases/releases">全部安装包与更新说明</a>
+  <span>© etali</span>
+  <a href="https://github.com/etali/niuma_card_releases/releases">安装包与更新说明</a>
   <a href="support.html">技术支持</a>
   <a href="privacy.html">隐私政策</a>
   <a href="https://github.com/etali/niuma_card_releases/issues">反馈问题</a>
