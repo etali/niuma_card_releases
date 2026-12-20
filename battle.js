@@ -52,13 +52,15 @@ if (viewer.showModal) {
 
 // Respect a manual pause when the user scrolls away and back again.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+  // Wait until the action in the middle of the portrait frame is on screen.
+  const threshold = .5
   let visible = false
   let pausedByViewer = false
   const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= .38
+    visible = entry.intersectionRatio >= threshold
     if (!visible) video.pause()
     else if (!pausedByViewer) video.play().catch(() => {})
-  }, { threshold: .38 })
+  }, { threshold })
   video.addEventListener('pause', () => {
     if (visible) pausedByViewer = true
   })
@@ -71,7 +73,7 @@ for (const download of document.querySelectorAll('.download')) {
   if (!links.length) continue
   const versions = new Set([...links].map(link => link.dataset.version.replace(/^niuma-battle-/, '')))
   if (versions.size === 1) {
-    download.querySelector('.version').textContent = [...versions][0]
+    download.querySelector('.version').textContent = '下载版 ' + [...versions][0] + ' · '
   } else {
     download.querySelector('.version').textContent = ''
     for (const link of links) link.append(' ' + link.dataset.version.replace(/^niuma-battle-/, ''))

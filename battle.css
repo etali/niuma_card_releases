@@ -141,7 +141,8 @@ h1::after { inset: auto 101% 3% auto; width: .15em; height: .23em; background: v
 .btn.taptap:hover { background: var(--paper) }
 .btn:hover { background: var(--aqua) }
 .btn:active { transform: var(--slant) translate(2px, 3px); box-shadow: 1px 1px var(--red) }
-.download p { color: #eee6d5; font-size: clamp(13px, 1.15vw, 15px); font-weight: 600 }
+.download p { text-align: center; color: #eee6d5; font-size: clamp(13px, 1.15vw, 15px); font-weight: 600 }
+.download p span:last-child { display: inline-block }
 .version { color: var(--aqua); font-weight: 800 }
 .demo {
   grid-area: demo;
@@ -216,9 +217,8 @@ h2 em { font: 1000 1.19em/.9 Arial, sans-serif; color: #ca162d; letter-spacing: 
   padding: 0;
   list-style: none;
   gap: clamp(20px, 2.6vw, 40px) clamp(13px, 2.1vw, 28px);
-  counter-reset: shots;
 }
-.strip li { counter-increment: shots }
+.strip p { margin-top: 6px; color: #493942; font-size: clamp(13px, 1.15vw, 15px); text-wrap: balance }
 .strip a { display: block; cursor: zoom-in }
 .strip a:focus-visible { outline-color: var(--ink) }
 .strip img {
@@ -235,7 +235,7 @@ h2 em { font: 1000 1.19em/.9 Arial, sans-serif; color: #ca162d; letter-spacing: 
   font-weight: 800;
 }
 .strip span::before {
-  content: counter(shots, decimal-leading-zero);
+  content: attr(data-stage);
   display: inline-block;
   color: var(--paper);
   background: var(--ink);
@@ -329,12 +329,11 @@ dialog img {
   .demo { width: min(100%, 382px); width: min(100%, clamp(252px, 47svh, 382px)); justify-self: center }
   .demo figcaption { font-size: 14px }
   .section-head { flex-direction: column; align-items: flex-start; gap: 15px }
-  .section-head > p br { display: none }
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .finish { display: grid; grid-template-columns: auto 1fr; column-gap: 6%; row-gap: 29px }
   .finish h2 { font-size: min(6.8vw, 34px) }
   .finish img { width: min(20vw, 92px) }
-  .finish p { font-size: 14px }
+  .finish p { font-size: 14px; text-wrap: balance }
   .finish .download { grid-column: 1/-1; width: 100% }
 }
 @media (max-width: 460px) {
