@@ -1,6 +1,20 @@
 # etali 的游戏
 
-这个仓库是 etali 所有游戏的公开主页和下载站：[etali.github.io/niuma_card_releases](https://etali.github.io/niuma_card_releases/)。
+[打开游戏主页](https://etali.github.io/niuma_card_releases/) · [安装包与版本记录](https://github.com/etali/niuma_card_releases/releases)
+
+## 山海册
+
+[![山海册，三张卡从龙纹卡包中露出，桌上是发光的台灯和瓷猪。](docs/img/old-cards/cover.webp)](https://etali.github.io/niuma_card_releases/old-cards.html)
+
+**回到 1998 年的书桌，撕开一包卡。** 摇瓷猪攒零钱，到售卡机挑包，从封边起撕。玻璃罩里的刀轮和胶辊，也能替你整仓开包。翻开《群英录》，把新卡装进卡袋。
+
+[游戏详情](https://etali.github.io/niuma_card_releases/old-cards.html) · [看实机演示](https://etali.github.io/niuma_card_releases/old-cards.html#play) · [欣赏故事异画](https://etali.github.io/niuma_card_releases/old-cards.html#art)
+
+浏览器试玩版支持触屏和鼠标，进度保存在当前浏览器中。首卷收录《水浒传》《三国演义》《封神演义》《山海经》的 30 位人物与异兽，五种工艺共 150 版，另有八幅故事异画。
+
+## 牛马系列
+
+[![牛马反击！卷王与总裁对峙。](docs/img/revolt/share.jpg)](https://etali.github.io/niuma_card_releases/#niuma-film)
 
 **[看动画短片《牛马反击！》](https://etali.github.io/niuma_card_releases/#niuma-film)** 卷王们填满一座金库，工资只有一枚硬币。三口黑锅，一张办公桌，找总裁讨回来！
 
@@ -9,9 +23,7 @@
 | 牛马打转 | 俯视角割草闯关。掀桌破盾，抢回奖金，打趴总裁！ | [游戏主页](https://etali.github.io/niuma_card_releases/niuma-battle.html) |
 | 牛马牌 | 卡牌对战。克隆卷王赶工，开动芯片工厂。 | [游戏主页](https://etali.github.io/niuma_card_releases/niuma-card.html) |
 
-安装包都在 [Releases](https://github.com/etali/niuma_card_releases/releases)。牛马打转用 `niuma-battle-v1.0` 这样的标签，牛马牌用 `v3.8` 这样的标签。
-
-# 牛马打转
+### 牛马打转
 
 [![牛马打转，卷王闪开，红章砸向审批经理。](docs/img/battle/og.jpg)](https://etali.github.io/niuma_card_releases/niuma-battle.html)
 
@@ -23,7 +35,7 @@
 
 横版封面用游戏里的卷王、审批经理和红章模型排版。竖版[实机预告](docs/img/battle/play.mp4)收录 12 场首领战。[八张截图](docs/img/battle/)按审批长廊、收发室、总裁办、法务走廊、安检闸门、会签室、改稿室、集团总部的顺序展示。
 
-# 牛马牌
+### 牛马牌
 
 [![牛马牌](docs/img/og.jpg)](https://etali.github.io/niuma_card_releases/niuma-card.html)
 
@@ -33,11 +45,11 @@
 
 支持单人闯关、人机对战和局域网对战。
 
-## 下载游玩
+#### 下载游玩
 
-- **[下载 macOS 版](https://etali.github.io/niuma_card_releases/niuma-card.html)**：打开 DMG，双击「安装牛马牌.pkg」，按提示安装。
-- **[下载 Windows 版](https://etali.github.io/niuma_card_releases/niuma-card.html)**：完整解压 ZIP，双击「牛马牌.exe」。
-- **[iOS TestFlight](https://testflight.apple.com/join/zaMY8xNg)**：在 iPhone 或 iPad 上打开邀请，按提示安装测试版。
+- **[下载 macOS 版](https://etali.github.io/niuma_card_releases/niuma-card.html)**，打开 DMG，双击「安装牛马牌.pkg」，按提示安装。
+- **[下载 Windows 版](https://etali.github.io/niuma_card_releases/niuma-card.html)**，完整解压 ZIP，双击「牛马牌.exe」。
+- **[iOS TestFlight](https://testflight.apple.com/join/zaMY8xNg)**，在 iPhone 或 iPad 上打开邀请，按提示安装测试版。
 - 安卓普通版安装后可直接开玩。[下载安卓普通版](https://etali.github.io/niuma_card_releases/niuma-card.html)
 - 安卓 TapTap 版需登录 TapTap 并完成防沉迷核验。[下载安卓 TapTap 版](https://etali.github.io/niuma_card_releases/niuma-card.html)
 
@@ -47,7 +59,7 @@
 
 [所有版本与更新说明](https://github.com/etali/niuma_card_releases/releases)
 
-## 宣传素材
+#### 宣传素材
 
 新版玩法演示 · [电脑横屏](docs/img/play.mp4) · [手机竖屏](docs/img/android.mp4) · 22 秒，无声
 
@@ -55,22 +67,34 @@
 
 主页的横竖屏插画和标题沿用游戏主视觉，基于项目角色和构图经 OpenAI ImageGen 重绘。卡牌和演示取自游戏画面。
 
-# 主页发布
+## 主页发布
 
-主页的美术、网页和演示资源保存在本仓库 `main` 的 [docs](docs/) 目录，组装脚本保存在 [scripts](scripts/)。更新主页时，发布流程按平台选取最新的公开稳定版附件，生成下载入口和 `play/` 网页版。缺少附件时隐藏对应入口。
+源码与演示素材位于 `main` 分支的 [docs](docs/) 目录，组装脚本位于 [scripts](scripts/)。在签名仓库运行「游戏主页 · 发布」工作流，可选 Mac 本机或 GitHub 托管。工作流生成静态站点并推送到 `gh-pages` 分支，GitHub Pages 从分支根目录发布。各游戏的安装包工作流不会自动更新站点。
 
-`docs/index.html` 使用 `games.css` 和 `hub.js`。主页发布时，工作流将 `<header class="hub-head">` 替换为播放器，在紧随其后的 `<main class="wrap">` 内插入游戏区标题。保留这两处标记及 `<div class="games">`。没有短片时，页面只显示游戏入口。视频和海报由发布工作流配套管理，首页无需手动上传视频。
+### 游戏页面与安装包
+
+| 作品 | 页面与样式 | 稳定版标签示例 | 发布附件 |
+|---|---|---|---|
+| 山海册 | [old-cards.html](docs/old-cards.html)、[old-cards.css](docs/old-cards.css)、[old-cards.js](docs/old-cards.js) | `old-cards-v1.0` | `old-cards-web.zip` 导出到 `old-cards-play/`，`old-cards.zip` 提供 Windows 下载 |
+| 牛马打转 | [niuma-battle.html](docs/niuma-battle.html)、[battle.css](docs/battle.css)、[battle.js](docs/battle.js) | `niuma-battle-v1.0` | 安卓和 macOS 下载 |
+| 牛马牌 | [niuma-card.html](docs/niuma-card.html)、[home.css](docs/home.css)、[home.js](docs/home.js) | `v3.8` | `niuma-web.zip` 导出到 `play/`，另有各平台客户端 |
+
+[select-assets.py](scripts/select-assets.py) 按文件名选取最近公开稳定版的附件。[build-pages.py](scripts/build-pages.py) 处理页面资源指纹、`data-asset` 下载按钮和网页试玩入口。附件缺失时，对应按钮会从发布页移除。山海册的试玩链接同时保留 `data-play="old-cards-web.zip"` 与相对路径 `href="./old-cards-play/"`。牛马牌沿用 `<!-- browser-play -->` 插槽。两个游戏的 Web 包使用不同的文件夹。
+
+山海册的[标题字](docs/old-cards-title.svg)使用 Noto Serif SC Black 字形排版。[横版封面、图标、实机录屏与四幅故事异画](docs/img/old-cards/)随站点一起发布。[商店资料和实机截图](taptap/old-cards/store.json)按 TapTap 素材位归档。页面只展示公开发布的普通试玩版，不提供无限金币测试版。
+
+### 首页与短片
+
+[首页](docs/index.html) 使用 [games.css](docs/games.css)、[old-cards.css](docs/old-cards.css) 和 [hub.js](docs/hub.js)。独立作品山海册使用 `#old-cards` 区域。牛马系列使用 `#niuma` 区域，`#niuma-film` 直达短片，`#games` 直达两款游戏。
+
+保留唯一的 `<header class="hub-head">`、紧接其后的 `<main class="wrap">` 和游戏列表 `<div class="games">`。发布时，签名仓库会用播放器替换这个 header，在 main 中插入系列标题。样式表将该标题放在短片和游戏列表上方。没有短片时直接展示两款游戏，独立作品区照常显示。
 
 更新动画时，先让新动画工程进入工作流读取的主分支，再选 `film=publish` 渲染并发布。`film=keep` 会沿用最近发布的短片和首帧。旧的附件链接保留。播放器、静音起播和全屏来自发布模板，首页只补充片名、文字说明和回看片段。
 
-《牛马反击！》全长 39.25 秒。牛马打转的「暴打总裁」从抢红包开始（24.5–35 秒），牛马牌的「克隆赶工」从复制卷王到金库吞钱（4.25–11.5 秒）。重新剪辑后，同步更新 `data-cut` 总时长、`.scene` 的 `data-start` 和 `data-end`、时间标签及无障碍说明。首页只在影片时长与分镜吻合后显示回看按钮，避免切换期间跳到旧片的错误位置。`#niuma-film` 和 `#games` 分别直达动画和游戏列表。
+《牛马反击！》全长 39.25 秒。牛马打转的「暴打总裁」从抢红包开始（24.5–35 秒），牛马牌的「克隆赶工」从复制卷王到金库吞钱（4.25–11.5 秒）。重新剪辑后，同步更新 `data-cut` 总时长、`.scene` 的 `data-start` 和 `data-end`、时间标签及无障碍说明。首页只在影片时长与分镜吻合后显示回看按钮，避免切换期间跳到旧片的错误位置。
 
-`niuma-battle.html` 使用 `battle.css` 和 `battle.js`，`niuma-card.html` 使用 `home.css` 和 `home.js`。安装包版本跟随发布清单。
+### 新增游戏
 
-1. 在 `docs/index.html` 的游戏列表里复制一个 `<article>`，换链接、封面（16:9）和文字。
-2. 照 `docs/niuma-battle.html` 新建一页游戏主页，下载按钮写 `data-asset="安装包文件名"`，对应的包还没发布时按钮自动隐藏。
-3. 把安装包文件名加进 `scripts/select-assets.py` 的 `PACKAGES`。
-
-`scripts/` 下两个脚本的 SHA-256 固定在签名仓库的主页发布工作流里，改了脚本要同步更新那里的摘要，否则主页更新会被拦下。
-
-更新站点：在签名仓库运行「游戏主页 · 发布」工作流，运行位置可选 Mac 本机或 GitHub 托管。它将生成的静态文件推送到 `gh-pages` 分支，GitHub Pages 从分支根目录发布。各游戏的发布工作流只管安装包，不会顺带更新主页。请在 `main` 上修改源文件。
+1. 牛马系列可以复制 `<div class="games">` 里的 `<article>`，替换链接、16∶9 封面和文字。独立作品应放在 `#niuma` 之外，保留短片模板要求的唯一 header 和 main。
+2. 参照 `docs/niuma-battle.html` 新建游戏页，下载按钮写 `data-asset="安装包文件名"`。把文件名加入 `scripts/select-assets.py` 的 `PACKAGES`。
+3. `scripts/` 下两个脚本的 SHA-256 固定在签名仓库的主页发布工作流里。改动脚本后同步更新那里的摘要，否则主页发布会被拦下。
