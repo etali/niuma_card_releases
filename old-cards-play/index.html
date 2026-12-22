@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#090d16">
+  <link rel="icon" href="data:,">
+  <title>山海册</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #090d16; }
+    body { display: grid; place-items: center; touch-action: none; overscroll-behavior: none; }
+    canvas { display: block; outline: none; -webkit-touch-callout: none; }
+    #loading {
+      position: fixed; inset: 0; display: grid; place-content: center; justify-items: center;
+      color: #f4deb9; background: radial-gradient(ellipse at 50% 45%, #293345, #0b1222 60%, #070c16); font: 15px/1.8 system-ui, sans-serif;
+      letter-spacing: .12em; text-align: center; padding: 8vw; gap: 14px;
+    }
+    #reverse { position:relative; width:min(38vw,23vh); aspect-ratio:2/3; margin:0 auto 18px; transform:rotate(-6deg); box-shadow:0 24px 44px #0009; border-radius:7px; overflow:hidden; background:#08162b url("title.webp") center/cover; }
+    #reverse::after { content:""; position:absolute; inset:-50%; background:linear-gradient(112deg,transparent 44%,#ffe7b136 50%,transparent 56%);animation:sheen 3s ease infinite; }
+    @keyframes sheen { 0% {transform:translateX(-70%)} 70%,100%{transform:translateX(70%)} }
+    #title { font:600 24px serif;letter-spacing:.24em; }
+    progress { width: min(55vw, 230px); height: 5px; accent-color: #d69a51; }
+    button { padding: .45em 1.35em; background: transparent; color: inherit; border: 1px solid #b98956; border-radius: .3em; font: inherit; cursor: pointer; }
+  </style>
+  
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="山海册"></canvas>
+  <div id="loading" role="status">
+    <div id="reverse"></div><span id="title">山海册</span>
+    <span id="notice">正在准备桌面…</span>
+    <progress aria-label="加载进度" max="100"></progress>
+    <button type="button" hidden>重新加载</button>
+    <noscript>请开启 JavaScript 后重新进入。</noscript>
+  </div>
+  <script src="index.js"></script>
+  <script>
+  (() => {
+    'use strict';
+    const canvas = document.getElementById('canvas');
+    const loading = document.getElementById('loading');
+    const notice = document.getElementById('notice');
+    const progress = loading.querySelector('progress');
+    const retry = loading.querySelector('button');
+    retry.onclick = () => location.reload();
+
+    // Godot policy 0 leaves both CSS sizing and the drawing buffer to this shell.
+    function sizeCanvas() {
+      const height = Math.max(1, innerHeight);
+      const portraitPhone = matchMedia('(pointer: coarse) and (orientation: portrait)').matches;
+      const width = portraitPhone ? innerWidth : Math.min(innerWidth, Math.round(height * 9 / 16));
+      const ratio = Math.min(devicePixelRatio || 1, 1080 / width, 2160 / height);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      const w = Math.max(1, Math.round(width * ratio));
+      const h = Math.max(1, Math.round(height * ratio));
+      if (canvas.width !== w) canvas.width = w;
+      if (canvas.height !== h) canvas.height = h;
+    }
+    sizeCanvas();
+    addEventListener('resize', sizeCanvas);
+    window.visualViewport?.addEventListener('resize', sizeCanvas);
+    canvas.addEventListener('contextmenu', event => event.preventDefault());
+
+    // Only the counter crosses the JS bridge. Ignore a single bump or a slow tilt.
+    window.zyShake = 0;
+    function installMotion() {
+      const sensor = window.DeviceMotionEvent;
+      if (!window.isSecureContext || !sensor) return;
+      let base, previousTime = 0, peak, cooldown = 0;
+      function sample(event) {
+        if (document.hidden) return;
+        const now = performance.now();
+        const raw = event.accelerationIncludingGravity;
+        const linear = event.acceleration;
+        const valid = v => v && [v.x, v.y, v.z].every(Number.isFinite);
+        let v;
+        if (now - previousTime > 550) base = peak = undefined;
+        previousTime = now;
+        if (valid(linear)) {
+          v = [linear.x, linear.y, linear.z];
+        } else if (valid(raw)) {
+          const a = [raw.x, raw.y, raw.z];
+          if (!base) base = a.slice();
+          v = a.map((x, i) => x - base[i]);
+          for (let i = 0; i < 3; i++) base[i] += v[i] * .15;
+        } else return;
+        if (now < cooldown) return;
+        const magnitude = Math.hypot(...v);
+        if (magnitude < 8.5) return;
+        const direction = v.map(x => x / magnitude);
+        if (peak && now - peak.time < 430 &&
+            direction.reduce((sum, x, i) => sum + x * peak.direction[i], 0) < -.35) {
+          window.zyShake += 1;
+          peak = undefined;
+          cooldown = now + 330;
+        } else {
+          peak = {direction, time: now};
+        }
+      }
+      const listen = () => addEventListener('devicemotion', sample, {passive: true});
+      // Chromium on Android can expose requestPermission alongside automatic delivery.
+      if (/Android/i.test(navigator.userAgent) || typeof sensor.requestPermission !== 'function') {
+        listen();
+        return;
+      }
+      // iOS requires a trusted user gesture. Capture it before Godot consumes it.
+      const gestures = ['pointerup', 'touchend', 'click'];
+      async function request() {
+        for (const name of gestures) window.removeEventListener(name, request, true);
+        try {
+          if (await sensor.requestPermission() === 'granted') listen();
+        } catch { /* A declined permission must leave touch controls available. */ }
+      }
+      for (const name of gestures) addEventListener(name, request, {capture: true, passive: true});
+    }
+    installMotion();
+
+    let failed = false;
+    function fail(message, error) {
+      failed = true;
+      loading.style.display = 'grid';
+      notice.textContent = message;
+      progress.hidden = true;
+      retry.hidden = false;
+      if (error) console.error(error);
+    }
+    canvas.addEventListener('webglcontextlost', event => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      fail('画面连接已中断，请重新加载。');
+    }, true);
+
+    async function boot() {
+      if (location.protocol === 'file:') {
+        fail('请通过本地预览服务或 HTTPS 地址打开游戏。');
+        return;
+      }
+      const missing = Engine.getMissingFeatures({threads: false});
+      if (missing.length) {
+        fail('当前浏览器缺少运行游戏所需的功能。请开启硬件加速或换用支持 WebGL 2 的浏览器。', missing);
+        return;
+      }
+      const engine = new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":20294184,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+      await engine.startGame({
+        canvas,
+        onProgress(current, total) {
+          if (!total || failed) return;
+          const percent = Math.min(100, Math.floor(100 * current / total));
+          progress.value = percent;
+          notice.textContent = percent < 100 ? '正在载入 ' + percent + '%' : '正在打开收藏室…';
+        },
+      });
+      if (!failed) notice.textContent = '正在点亮台灯…';
+      while (!failed && !window.zyReady) await new Promise(requestAnimationFrame);
+      if (!failed) loading.style.display = 'none';
+    }
+    boot().catch(error => fail('游戏加载失败，请检查网络连接后再试。', error));
+  })();
+  </script>
+</body>
+</html>
+
