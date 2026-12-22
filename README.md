@@ -4,11 +4,11 @@
 
 ## 山海册
 
-[![山海册，三张卡从龙纹卡包中露出，桌上是发光的台灯和瓷猪。](docs/img/old-cards/cover.webp)](https://etali.github.io/niuma_card_releases/old-cards.html)
+[![山海册，鲁智深、孙尚香和诸葛亮三张人物卡从红色卡包中露出，桌上是发光的台灯和瓷猪。](docs/img/old-cards/cover.webp)](https://etali.github.io/niuma_card_releases/old-cards.html)
 
 **回到 1998 年的书桌，撕开一包卡。** 摇瓷猪攒零钱，到售卡机挑包，从封边起撕。玻璃罩里的刀轮和胶辊，也能替你整仓开包。翻开《群英录》，把新卡装进卡袋。
 
-[直接试玩](https://etali.github.io/niuma_card_releases/old-cards-play/) · [Windows 下载](https://github.com/etali/niuma_card_releases/releases/download/old-cards-v0.1/old-cards.zip) · [游戏详情](https://etali.github.io/niuma_card_releases/old-cards.html) · [看实机演示](https://etali.github.io/niuma_card_releases/old-cards.html#play) · [欣赏故事异画](https://etali.github.io/niuma_card_releases/old-cards.html#art)
+[直接试玩](https://etali.github.io/niuma_card_releases/old-cards-play/) · [Windows 下载](https://github.com/etali/niuma_card_releases/releases/download/old-cards-v0.1.1/old-cards.zip) · [游戏详情](https://etali.github.io/niuma_card_releases/old-cards.html) · [看实机演示](https://etali.github.io/niuma_card_releases/old-cards.html#play) · [欣赏故事异画](https://etali.github.io/niuma_card_releases/old-cards.html#art)
 
 手机和电脑均可在线试玩，进度保存在当前浏览器中。Windows 版解压后启动 `old-cards.exe`。首卷收录《水浒传》《三国演义》《封神演义》《山海经》的 30 位人物与异兽，五种工艺共 150 版，另有八幅故事异画。
 
