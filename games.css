@@ -18,7 +18,6 @@ body.hub {
   background: var(--ink);
   color: var(--paper);
   --gold: var(--yellow);
-  --nav-height: clamp(66px, 5.6vw, 86px);
 }
 h1, h2, p { margin: 0 }
 img, video { display: block; width: 100%; height: auto }
@@ -27,51 +26,69 @@ button { padding: 0; border: 0; background: none; font: inherit; color: inherit;
 :focus-visible { outline: 3px solid var(--aqua); outline-offset: 4px }
 [hidden] { display: none !important }
 
-nav, .issue, footer { width: var(--page); margin-inline: auto }
-nav, nav a, footer { display: flex; align-items: center }
-nav { gap: clamp(24px, 3vw, 52px); height: var(--nav-height) }
-nav a { min-height: 44px; font-weight: 750; font-size: 15px }
-nav .brand {
-  margin-right: auto;
-  gap: 6px;
-  font-size: clamp(23px, 2vw, 32px);
-  font-weight: 950;
-  letter-spacing: .045em;
-  transform: skew(-9deg);
-  -webkit-text-stroke: .03em;
-}
-.brand img { width: 2.3em }
+.issue, footer { width: var(--page); margin-inline: auto }
+footer { display: flex; align-items: center }
 .downloads { gap: 8px; color: var(--yellow) }
 .downloads svg { width: .92em; fill: none; stroke: currentColor; stroke-width: 3 }
-nav a:hover, footer a:hover { color: var(--aqua) }
+footer a:hover { color: var(--aqua) }
 
-/* 同一块网点底色延伸到游戏区，分界线从胶片下面切过。 */
+/* The release template inserts the film and a heading inside .wrap.
+   Use the same heading above both the film and the two games. */
+#niuma {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 80% 0, #0e516955, transparent 54%),
+    radial-gradient(ellipse at 2% 50%, #46298588, transparent 68%),
+    radial-gradient(circle, #9d9ce621 1px, transparent 1.5px) 0 0/6px 6px,
+    #141432;
+  border-block: 1px solid #f5f0ff2e;
+}
+#niuma::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-conic-gradient(from 300deg at 20% 30%, #927af31a 0deg 3deg, transparent 3deg 11deg, #a6b6ff14 11deg 12deg, transparent 12deg 21deg);
+  mask-image: linear-gradient(130deg, black, transparent 54%);
+}
 .issue {
   display: grid;
   grid-template-columns: 32% minmax(0, 1fr);
   align-items: center;
   column-gap: 3%;
-  padding-top: clamp(26px, 2.6vw, 42px);
-  clip-path: inset(0 -100vw -1px);
 }
-.issue::before, .issue::after, .wrap::before {
+.hub .wrap, .hub-head { display: contents }
+.hub .hub-head h1, body.hub #series h1 {
+  grid-column: 1/-1;
+  grid-row: 1;
+  justify-self: start;
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--yellow);
+  margin: clamp(32px,3.4vw,54px) 0;
+  gap: .34em;
+  font-size: clamp(27px, 2.6vw, 42px);
+  line-height: 1.2;
+  font-weight: 950;
+  transform: skew(-9deg);
+  letter-spacing: .045em;
+  text-shadow: 2px 3px 0 #801446, 3px 5px 0 var(--ink);
+  -webkit-text-stroke: .025em;
+}
+.hub .hub-head h1::before, body.hub #series h1::before {
   content: "";
-  position: absolute;
-  z-index: -1;
-  inset: var(--nav-height) 0 0;
-  pointer-events: none;
+  width: 1.6em;
+  height: 1.18em;
+  background: url(img/niuma.svg) center / contain no-repeat;
 }
-.issue::before {
-  background:
-    radial-gradient(ellipse at 80% 0, #0e516929, transparent 54%),
-    radial-gradient(ellipse at 2% 50%, #46298588, transparent 68%),
-    radial-gradient(circle, #9d9ce621 1px, transparent 1.5px) 0 0/6px 6px,
-    #141432;
-  border-top: 1px solid #f5f0ff2e;
-}
-.issue::after {
-  background: repeating-conic-gradient(from 300deg at 34% 59%, #927af31a 0deg 3deg, transparent 3deg 11deg, #a6b6ff14 11deg 12deg, transparent 12deg 21deg);
-  mask-image: linear-gradient(130deg, black, transparent 54%);
+.hub .hub-head h1::after, body.hub #series h1::after {
+  content: "";
+  width: 1.2em;
+  height: .72em;
+  background: repeating-linear-gradient(105deg, var(--red) 0 .14em, transparent .14em .22em);
 }
 .cover { text-align: left; padding-left: 4%; padding-bottom: 1% }
 .edition, .jump { display: inline-flex; align-items: center; font-weight: 900; transform: skew(-9deg) }
@@ -118,50 +135,33 @@ body.hub #niuma-film {
 .hub #niuma-film .cinema:not(:fullscreen) .transport { height: 48px; background: var(--ink) }
 .hub .projection :is(.screen-action, .film-fallback) { border-radius: 0 }
 .hub:not(:has(#niuma-film)) :is(.film-link, .cover) { display: none }
-.hub-head { grid-column: 1/-1; text-align: center; padding: 35px 0; font-size: 1.2em }
-.hub-head h1 { color: var(--yellow) }
 .hub #niuma-film .timeline { height: 44px; touch-action: pan-y }
 .hub .transport :focus-visible { outline-offset: -3px }
 .hub .projection .screen-action { align-self: end; justify-self: end; margin: 0 4% 4% 0 }
 .hub .projection .film-fallback { text-align: center }
 .hub .cinema:fullscreen .screen-action { margin: 0 }
 
-.wrap {
-  position: relative;
+
+#games {
   grid-column: 1/-1;
-  padding-bottom: clamp(42px, 5vw, 80px);
+  position: relative;
+  padding: 0 0 clamp(40px, 5vw, 80px);
+  scroll-margin-top: 36px;
 }
-.wrap::before {
-  inset: 55px calc(50% - 50vw) 0;
+#niuma-film ~ .wrap #games { margin-top: clamp(46px, 5vw, 80px) }
+#games::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 35% calc(50% - 50vw) -4vw;
   border-top: 6px solid var(--ink);
   background:
     radial-gradient(circle, #b574241f 1px, transparent 1.5px) 0 0/6px 6px,
     #fff1cd;
   transform: skewY(-1.35deg);
 }
-body.hub #series { padding-top: clamp(24px, 2vw, 34px) }
-body.hub #series h1 {
-  position: relative;
-  display: inline-flex;
-  color: var(--ink);
-  background: var(--yellow);
-  border: 4px solid var(--ink);
-  padding: .17em .68em;
-  margin: 0 0 clamp(20px, 1.8vw, 30px);
-  gap: .36em;
-  font-size: clamp(26px, 2.5vw, 38px);
-  font-weight: 950;
-  transform: skew(-12deg) rotate(-1.75deg);
-  box-shadow: 5px 5px var(--ink);
-  -webkit-text-stroke: .035em;
-}
-body.hub #series h1::before, body.hub #series h1::after {
-  content: "";
-  width: .67em;
-  height: .7em;
-  background: repeating-linear-gradient(100deg, var(--ink) 0 .14em, transparent .14em .23em);
-}
-#games { scroll-margin-top: 112px }
+
 .games { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 44px) }
 article {
   --accent: var(--aqua);
@@ -266,18 +266,14 @@ footer span { margin-right: auto }
 }
 @media (max-width: 760px) {
   :root { --page: min(90%, 575px) }
-  body.hub { --nav-height: 58px }
-  nav { gap: 3vw }
-  nav a { font-size: 13px }
-  nav .brand { font-size: 20px; gap: 4px }
-  .issue { display: block; padding-top: 0 }
+  .issue { grid-template-columns: minmax(0, 1fr) }
   .film-link, .jump { display: none }
   .cover {
     display: grid;
     grid-template-columns: 39% 1fr;
     align-items: center;
     column-gap: 5%;
-    padding: 18px 0 24px;
+    padding: 0 0 23px;
   }
   .title-art { grid-row: 1/3; width: 104%; margin: 0 0 0 -3% }
   .edition { align-self: end; font-size: clamp(13px, 3.3vw, 16px); margin-bottom: .3em }
@@ -289,10 +285,9 @@ footer span { margin-right: auto }
   .hub #niuma-film .time { font-size: 11px }
   .hub #niuma-film .sound { gap: 3px; padding: 0 2px }
   .hub #niuma-film .cinema:not(:fullscreen) .transport { height: 44px }
-  .wrap::before { top: 55px; border-width: 4px; transform: skewY(-2deg) }
-  body.hub #series { padding-top: 32px }
-  body.hub #series h1 { font-size: 23px; border-width: 3px; margin-bottom: 20px; box-shadow: 3px 3px var(--ink) }
-  #games { scroll-margin-top: 85px }
+  #games::before { top: 16%; border-width: 4px; transform: skewY(-2deg) }
+  .hub .hub-head h1, body.hub #series h1 { margin: 26px 0; font-size: 24px }
+  #niuma-film ~ .wrap #games { margin-top: 30px }
   .games { grid-template-columns: 1fr; gap: 26px }
   article { border-width: 3px; box-shadow: 4px 5px var(--ink) }
   .hub .game, body.hub #series .game { padding: 3px }
@@ -300,7 +295,6 @@ footer span { margin-right: auto }
   footer span { flex-basis: 100%; text-align: center; order: 1 }
 }
 @media (max-width: 390px) {
-  nav { gap: 2.5vw }
   .downloads { gap: 4px }
   .edition { font-size: 12px; letter-spacing: .03em }
   .hub #niuma-film .time { display: none }
@@ -309,9 +303,6 @@ footer span { margin-right: auto }
 }
 @media (max-width: 350px) {
   .scene, .taptap { font-size: 12px; padding-inline: .5em }
-  nav .brand { font-size: 17px }
-  nav .brand img { width: 1.9em }
-  nav a, .edition { font-size: 12px }
   .downloads svg { display: none }
   .caption { padding: 12px 10px }
   .caption p { font-size: 13px }
