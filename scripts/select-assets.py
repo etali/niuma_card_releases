@@ -3,7 +3,8 @@ import re
 import sys
 
 # 每个附件独立跟踪，只使用已发布的稳定版本。
-OLD_CARDS = {"old-cards-web.zip", "old-cards.zip"}
+# 山海册只公开安卓版。旧版本留下的 H5 和 Windows 附件不再选用。
+OLD_CARDS = {"old-cards.apk"}
 PACKAGES = {"niuma.dmg", "niuma.zip", "niuma.apk", "niuma-taptap.apk", "niuma-web.zip",
             "niuma-battle.apk", "niuma-battle.dmg"} | OLD_CARDS
 
