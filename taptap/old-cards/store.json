@@ -1,16 +1,16 @@
 {
   "name": "山海册",
   "category": "休闲",
-  "introduction": "1998 年的暑假，整本卡册就差一张鎏金赵云。嘶啦——最后一包刚撕开，卡缝里闪出一道金光！",
+  "introduction": "1998 年的暑假，整本卡册就差一张鎏金赵云。嘶啦——最后一包刚撕开，卡缝里闪出一道金光！单机开卡收藏：手撕卡包，理牌入册，集齐水浒、三国、封神、山海经 409 位人物与异兽。没有内购。TapTap 版提供自愿观看的广告，不看也不影响收集。",
   "icon": "icon.png",
   "landscape": "banner.jpg",
   "square": "square.jpg",
   "screenshots": [
+    "tear.jpg",
     "album.jpg",
     "desk.jpg",
-    "tear.jpg",
-    "reveal.jpg",
-    "machine.jpg"
+    "machine.jpg",
+    "figure.jpg"
   ],
   "gameplay": "../../docs/img/old-cards/play.mp4"
 }
