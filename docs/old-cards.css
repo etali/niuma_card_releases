@@ -100,7 +100,7 @@ body.hub { background-color: var(--night) }
 }
 .actions { gap: 1em; font-weight: 730; flex-wrap: wrap; font-size: clamp(15px,1.28vw,20px) }
 .actions a { color: inherit; min-height: 48px; justify-content: center; gap: .6em; padding: .4em .6em }
-.actions :is(.launch,.watch), .actions .win-download {
+.actions :is(.launch,.watch), .actions .apk-download {
   min-width: 9.3em;
   min-height: max(48px,3.2em);
   padding: .6em 1.2em;
@@ -110,7 +110,7 @@ body.hub { background-color: var(--night) }
   background: linear-gradient(108deg,#ffe9b0,#edb264 58%,#fdd591);
   clip-path: polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px));
 }
-.actions :is(.launch,.watch)::before, .actions .win-download::before {
+.actions :is(.launch,.watch)::before, .actions .apk-download::before {
   content: "";
   z-index: -1;
   position: absolute;
@@ -118,18 +118,20 @@ body.hub { background-color: var(--night) }
   border: 1px solid #7942127a;
 }
 .actions :is(.launch,.watch) svg { width: .85em }
-.actions .win-download svg { width: .94em }
-.actions .win-download { background: #141b22d9; color: var(--leaf) }
-.actions .win-download::before { border-color: #ebb55f9f }
+.actions .apk-download svg { width: .94em }
+.actions .apk-download { background: #141b22d9; color: var(--leaf) }
+.actions .apk-download::before { border-color: #ebb55f9f }
 .actions .more { gap: .75em }
 .actions .more span { font: 1.4em/1 sans-serif }
 .actions .more:hover { color: var(--leaf) }
-.actions :is(.launch,.watch):is(:hover,:focus-visible) { background: #fff0c8 }
-.actions .win-download:is(:hover,:focus-visible) { background: #43271b; color: #fff7e7 }
-.actions :is(.launch,.watch):focus-visible, .actions .win-download:focus-visible { text-decoration: underline; text-underline-offset: 4px }
-.actions [data-asset]:not([href]), .actions .launch ~ .watch { display: none }
+.actions a:is(.launch,.watch):is(:hover,:focus-visible) { background: #fff0c8 }
+.actions .apk-download:is(:hover,:focus-visible) { background: #43271b; color: #fff7e7 }
+.actions :is(.launch,.watch):focus-visible, .actions .apk-download:focus-visible { text-decoration: underline; text-underline-offset: 4px }
+.actions .soon { display: flex; align-items: center; justify-content: center; color: #d9c7a2; background: #141b22b8; cursor: default }
+.actions .soon::before { border: 1px dashed #ebb55f7a }
+.actions [data-asset]:not([href]), .actions:has(.apk-download[href]) .watch { display: none }
 #recording { scroll-margin-top: 4vh }
-.feature-copy:not(:has(.launch)) .save-hint, .again:not(:has(a[href])) { display: none }
+.feature-copy:not(:has(.apk-download[href])) .save-hint { display: none }
 .feature .save-hint { color: #bdb5aa; margin-top: 16px; font-size: 13px }
 
 /* One vertical recording, four playable steps, four original plates. */
@@ -310,7 +312,7 @@ body.hub { background-color: var(--night) }
   .feature .lettering { width: min(54vw,290px); margin: 0 auto }
   .feature .pitch { font-size: clamp(15px,4vw,18px); margin: 1em 0 1.35em; line-height: 1.75 }
   .actions, .again .actions { flex-direction: row; align-items: stretch; justify-content: center; flex-wrap: wrap; gap: .9em }
-  .actions :is(.launch,.watch), .actions .win-download { min-width: 8.8em; padding: .6em 1em }
+  .actions :is(.launch,.watch), .actions .apk-download { min-width: 8.8em; padding: .6em 1em }
   .feature .save-hint { margin-top: 12px; font-size: 12px }
   .presentation { display: flex; flex-direction: column; padding: 40px 0; gap: 28px }
   .demo-info { align-self: center }
@@ -338,5 +340,5 @@ body.hub { background-color: var(--night) }
   .mast .downloads svg { display: none }
   .actions, .again .actions { gap: 8px; font-size: 14px }
   .feature .pitch { font-size: 14px }
-  .actions :is(.launch,.watch), .actions .win-download { min-width: 0; padding-inline: .9em }
+  .actions :is(.launch,.watch), .actions .apk-download { min-width: 0; padding-inline: .9em }
 }
