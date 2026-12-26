@@ -134,7 +134,7 @@ body.hub { background-color: var(--night) }
 .feature-copy:not(:has(.apk-download[href])) .save-hint { display: none }
 .feature .save-hint { color: #bdb5aa; margin-top: 16px; font-size: 13px }
 
-/* One vertical recording, four playable steps, four original plates. */
+/* One vertical recording, eight playable steps, four card faces. */
 .legends h2 { font: 800 clamp(29px,3.25vw,49px)/1.32 var(--serif); letter-spacing: .03em }
 .legends .rubric + h2 { margin: .44em 0 .52em }
 .demo-block {
