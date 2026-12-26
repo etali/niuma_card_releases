@@ -7,9 +7,11 @@
   "square": "square.jpg",
   "screenshots": [
     "tear.jpg",
-    "album.jpg",
     "desk.jpg",
+    "album.jpg",
+    "market.jpg",
     "machine.jpg",
+    "prizes.jpg",
     "figure.jpg"
   ],
   "gameplay": "../../docs/img/old-cards/play.mp4"
