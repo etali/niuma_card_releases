@@ -4,13 +4,13 @@
 
 ## 山海册
 
-[![山海册，孙二娘、哪吒和关羽三张人物卡从红色卡包中露出，桌上是发光的台灯和瓷猪。](docs/img/old-cards/cover.webp)](https://etali.github.io/niuma_card_releases/old-cards.html)
+[![山海册，关羽、哪吒和凤凰三张卡从撕开的金龙卡包里升起，背后是鎏金卡揭晓时的金光。](docs/img/old-cards/cover.webp)](https://etali.github.io/niuma_card_releases/old-cards.html)
 
-**回到 1998 年的书桌，撕开一包卡。** 摇瓷猪攒零钱，到售卡机挑包，从封边起撕。玻璃罩里的刀轮和胶辊，也能替你整仓开包。翻开《山海册》，把新卡装进卡袋。书桌下还有两个抽屉，一边逛市场，一边兑手办。
+**回到 1998 年的书桌，撕开一包卡。** 摇瓷猪攒零钱，到售卡机挑包，从封边起撕。裂口透出金光，就是有好卡。拆包机一仓能替你拆二十包。翻开《山海册》，把新卡装进卡袋。书桌下还有两个抽屉，一边逛市场，一边兑手办。
 
 [游戏主页与安卓版下载](https://etali.github.io/niuma_card_releases/old-cards.html) · [看实机演示](https://etali.github.io/niuma_card_releases/old-cards.html#play) · [看看四书人物](https://etali.github.io/niuma_card_releases/old-cards.html#art)
 
-TapTap 版即将上线。安卓版在游戏主页下载 APK，用手机打开安装，支持 Android 7.0 以上的 64 位手机。收录《水浒传》《三国演义》《封神演义》《山海经》的 409 位人物与异兽，每位五种工艺，共 2045 版，另有 32 件立体手办。
+TapTap 版即将上线。需要 iOS 16.4 或以上，安卓建议 13 或以上，较旧的安卓请先更新系统网页组件。安卓版在游戏主页下载 APK，用手机打开安装，支持 Android 7.0 以上的 64 位手机。收录《水浒传》《三国演义》《封神演义》《山海经》的 409 位人物与异兽，每位五种工艺，共 2045 版，另有 32 件立体手办。
 
 ## 牛马系列
 
