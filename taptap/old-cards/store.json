@@ -6,12 +6,14 @@
   "landscape": "banner.jpg",
   "square": "square.jpg",
   "screenshots": [
+    "hero.jpg",
+    "five.jpg",
     "tear.jpg",
-    "desk.jpg",
-    "album.jpg",
-    "market.jpg",
     "machine.jpg",
-    "prizes.jpg",
+    "wheel.jpg",
+    "coins.jpg",
+    "sort.jpg",
+    "album.jpg",
     "figure.jpg"
   ],
   "gameplay": "../../docs/img/old-cards/play.mp4"

@@ -179,7 +179,7 @@ body.hub { background-color: var(--night) }
   grid-area: shots;
   align-self: start;
   display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-template-columns: repeat(5,minmax(0,1fr));
   gap: clamp(10px,1.25vw,22px);
   scroll-margin-top: 6vh;
 }
