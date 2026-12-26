@@ -132,7 +132,8 @@ body.hub { background-color: var(--night) }
 .actions [data-asset]:not([href]), .actions:has(.apk-download[href]) .watch { display: none }
 #recording { scroll-margin-top: 4vh }
 .feature-copy:not(:has(.apk-download[href])) .save-hint { display: none }
-.feature .save-hint { color: #bdb5aa; margin-top: 16px; font-size: 13px }
+.feature :is(.tap-hint,.save-hint) { color: #bdb5aa; margin-top: 16px; font-size: 13px }
+.feature .save-hint + .tap-hint { margin-top: 5px }
 
 /* One vertical recording, eight playable steps, four card faces. */
 .legends h2 { font: 800 clamp(29px,3.25vw,49px)/1.32 var(--serif); letter-spacing: .03em }
@@ -313,7 +314,7 @@ body.hub { background-color: var(--night) }
   .feature .pitch { font-size: clamp(15px,4vw,18px); margin: 1em 0 1.35em; line-height: 1.75 }
   .actions, .again .actions { flex-direction: row; align-items: stretch; justify-content: center; flex-wrap: wrap; gap: .9em }
   .actions :is(.launch,.watch), .actions .apk-download { min-width: 8.8em; padding: .6em 1em }
-  .feature .save-hint { margin-top: 12px; font-size: 12px }
+  .feature :is(.tap-hint,.save-hint) { margin-top: 12px; font-size: 12px }
   .presentation { display: flex; flex-direction: column; padding: 40px 0; gap: 28px }
   .demo-info { align-self: center }
   .demo-info .rubric, .demo-info h2 { text-align: center }

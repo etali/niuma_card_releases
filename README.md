@@ -10,7 +10,7 @@
 
 [游戏主页与安卓版下载](https://etali.github.io/niuma_card_releases/old-cards.html) · [看实机演示](https://etali.github.io/niuma_card_releases/old-cards.html#play) · [看看四书人物](https://etali.github.io/niuma_card_releases/old-cards.html#art)
 
-TapTap 版即将上线。安卓版在游戏主页下载 APK，用手机打开安装，支持 Android 7.0 以上的 64 位手机。收录《水浒传》《三国演义》《封神演义》《山海经》的 409 位人物与异兽，每位五种工艺，共 2045 版，另有 32 件立体手办。
+TapTap 版即将上线。需要 iOS 16.4 或以上，安卓建议 13 或以上，较旧的安卓请先更新系统网页组件。安卓版在游戏主页下载 APK，用手机打开安装，支持 Android 7.0 以上的 64 位手机。收录《水浒传》《三国演义》《封神演义》《山海经》的 409 位人物与异兽，每位五种工艺，共 2045 版，另有 32 件立体手办。
 
 ## 牛马系列
 
