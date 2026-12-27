@@ -133,6 +133,10 @@ body.hub { background-color: var(--night) }
 #recording { scroll-margin-top: 4vh }
 .feature-copy:not(:has(.apk-download[href])) .save-hint { display: none }
 .feature .save-hint { color: #bdb5aa; margin-top: 16px; font-size: 13px }
+.apk-help { color: #e7d8bf; font-size: 14px; line-height: 1.5; text-wrap: balance }
+.apk-help button { padding: 0 .3em; min-height: 44px; border: 0; background: none; color: var(--leaf); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
+.again:has(.apk-help) { flex-wrap: wrap }
+.again .apk-help { width: 100%; text-align: center }
 
 /* One vertical recording, eight playable steps, four card faces. */
 .legends h2 { font: 800 clamp(29px,3.25vw,49px)/1.32 var(--serif); letter-spacing: .03em }
