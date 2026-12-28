@@ -56,7 +56,7 @@ def build(destination, assets, web_zip):
     # 列表页和每款游戏的主页都在 docs 根目录，逐页处理。
     for page in sorted(destination.glob("*.html")):
         html = page.read_bytes().decode("utf-8")
-        html = re.sub(r'\b(src|srcset|href|poster)="((?:img/)?[A-Za-z0-9_/-]+\.(?:css|js|webp|mp4|png|jpg))"', versioned, html)
+        html = re.sub(r'\b(src|srcset|href|poster)="((?:img/)?[A-Za-z0-9_/-]+\.(?:css|js|webp|mp4|png|jpg|zip))"', versioned, html)
         html = re.sub(r'<a\b[^>]* data-asset="([^"]+)"[^>]*>.*?</a>', download, html, flags=re.S)
         page.write_bytes(html.replace("<!-- browser-play -->", link).encode("utf-8"))
     (destination / ".nojekyll").touch()
