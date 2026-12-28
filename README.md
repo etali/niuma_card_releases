@@ -8,9 +8,9 @@
 
 **回到 1998 年的书桌，撕开一包卡。** 摇瓷猪攒零钱，到售卡机挑包，从封边起撕。裂口透出金光，就是有好卡。拆包机一仓能替你拆二十包。翻开《山海册》，把新卡装进卡袋。书桌下还有两个抽屉，一边逛市场，一边兑手办。
 
-[游戏主页与安卓版下载](https://etali.github.io/niuma_card_releases/old-cards.html) · [看实机演示](https://etali.github.io/niuma_card_releases/old-cards.html#play) · [看看四书人物](https://etali.github.io/niuma_card_releases/old-cards.html#art)
+[在 TapTap 试玩](https://www.taptap.cn/app/1194778) · [游戏主页与安卓版下载](https://etali.github.io/niuma_card_releases/old-cards.html) · [看实机演示](https://etali.github.io/niuma_card_releases/old-cards.html#play) · [看看四书人物](https://etali.github.io/niuma_card_releases/old-cards.html#art)
 
-TapTap 版即将上线。收录《水浒传》《三国演义》《封神演义》《山海经》的 409 位人物与异兽，每位五种工艺，共 2045 版，另有 32 件立体手办。
+收录《水浒传》《三国演义》《封神演义》《山海经》的 409 位人物与异兽，每位五种工艺，共 2045 版，另有 32 件立体手办。
 
 ## 牛马系列
 
@@ -79,7 +79,7 @@ TapTap 版即将上线。收录《水浒传》《三国演义》《封神演义�
 | 牛马打转 | [niuma-battle.html](docs/niuma-battle.html)、[battle.css](docs/battle.css)、[battle.js](docs/battle.js) | `niuma-battle-v1.0` | 安卓和 macOS 下载 |
 | 牛马牌 | [niuma-card.html](docs/niuma-card.html)、[home.css](docs/home.css)、[home.js](docs/home.js) | `v3.8` | `niuma-web.zip` 导出到 `play/`，另有各平台客户端 |
 
-[select-assets.py](scripts/select-assets.py) 按文件名选取最近公开稳定版的附件。[build-pages.py](scripts/build-pages.py) 处理页面资源指纹、`data-asset` 下载按钮和网页试玩入口。附件缺失时，对应按钮会从发布页移除。山海册的 TapTap 入口写在 [old-cards.html](docs/old-cards.html) 和 [index.html](docs/index.html)，上架前显示「TapTap 即将上线」，上架后按旁边的注释换成链接。原来的试玩地址 [old-cards-play/](docs/old-cards-play/index.html) 只留一页说明。牛马牌沿用 `<!-- browser-play -->` 插槽。
+[select-assets.py](scripts/select-assets.py) 按文件名选取最近公开稳定版的附件。[build-pages.py](scripts/build-pages.py) 处理页面资源指纹、`data-asset` 下载按钮和网页试玩入口。附件缺失时，对应按钮会从发布页移除。山海册的 TapTap 入口写在 [old-cards.html](docs/old-cards.html) 和 [index.html](docs/index.html)，均指向 [TapTap 公开游戏页](https://www.taptap.cn/app/1194778)。原来的试玩地址 [old-cards-play/](docs/old-cards-play/index.html) 只留一页说明。牛马牌沿用 `<!-- browser-play -->` 插槽。
 
 山海册的[标题字](docs/old-cards-title.svg)使用 Noto Serif SC Black 字形排版。[横版封面、图标、实机截图与录屏、四张人物卡面](docs/img/old-cards/)随站点一起发布。[商店资料和实机截图](taptap/old-cards/store.json)按 TapTap 素材位归档。页面只提供公开发布的普通版，不提供无限金币测试版。
 

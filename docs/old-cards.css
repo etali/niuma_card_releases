@@ -127,8 +127,6 @@ body.hub { background-color: var(--night) }
 .actions a:is(.launch,.watch):is(:hover,:focus-visible) { background: #fff0c8 }
 .actions .apk-download:is(:hover,:focus-visible) { background: #43271b; color: #fff7e7 }
 .actions :is(.launch,.watch):focus-visible, .actions .apk-download:focus-visible { text-decoration: underline; text-underline-offset: 4px }
-.actions .soon { display: flex; align-items: center; justify-content: center; color: #d9c7a2; background: #141b22b8; cursor: default }
-.actions .soon::before { border: 1px dashed #ebb55f7a }
 .actions [data-asset]:not([href]), .actions:has(.apk-download[href]) .watch { display: none }
 #recording { scroll-margin-top: 4vh }
 .feature-copy:not(:has(.apk-download[href])) .save-hint { display: none }
