@@ -36,6 +36,8 @@ if (viewer.showModal) {
   const position = viewer.querySelector('.viewer-bar span')
   const title = viewer.querySelector('#name')
   const story = viewer.querySelector('#story')
+  const savePhoto = viewer.querySelector('.save-photo')
+  const shortFilm = document.querySelector('#media video')
   let slides
   let index = 0
   function change(step) {
@@ -43,12 +45,15 @@ if (viewer.showModal) {
     const slide = slides[index]
     photo.src = slide.href
     photo.alt = slide.querySelector('img').alt
-    title.textContent = slide.dataset.title
-    story.textContent = slide.dataset.story
+    title.textContent = slide.dataset.title || photo.alt
+    story.textContent = slide.dataset.story || ''
+    savePhoto.hidden = !slide.closest('.gallery')
+    if (savePhoto.hidden) savePhoto.removeAttribute('href')
+    else savePhoto.href = slide.href
     position.textContent = (index + 1) + ' / ' + slides.length
     viewer.scrollTop = 0
   }
-  for (const group of document.querySelectorAll('#shots, .portraits')) {
+  for (const group of document.querySelectorAll('#shots, .portraits, .gallery')) {
     const links = [...group.querySelectorAll('a')]
     links.forEach((link, i) => {
       link.setAttribute('aria-haspopup', 'dialog')
@@ -58,6 +63,7 @@ if (viewer.showModal) {
         slides = links
         index = i
         change(0)
+        shortFilm.pause()
         viewer.showModal()
         syncMovie()
       })
