@@ -8,7 +8,7 @@
 
 **回到 1998 年的书桌，撕开一包卡。** 摇瓷猪攒零钱，到售卡机挑包，从封边起撕。裂口透出金光，就是有好卡。拆包机一仓能替你拆二十包。翻开《山海册》，把新卡装进卡袋。书桌下还有两个抽屉，一边逛市场，一边兑手办。
 
-[在 TapTap 试玩](https://www.taptap.cn/app/1194778) · [游戏主页与安卓版下载](https://etali.github.io/niuma_card_releases/old-cards.html) · [看实机演示](https://etali.github.io/niuma_card_releases/old-cards.html#play) · [看看四书人物](https://etali.github.io/niuma_card_releases/old-cards.html#art)
+[在 TapTap 试玩](https://www.taptap.cn/app/1194778) · [游戏主页与安卓版下载](https://etali.github.io/niuma_card_releases/old-cards.html) · [看宣传片《群雄出包》](https://etali.github.io/niuma_card_releases/#shanhaice-trailer) · [看拆包实机演示](https://etali.github.io/niuma_card_releases/#shanhaice-gameplay) · [看看四书人物](https://etali.github.io/niuma_card_releases/old-cards.html#art)
 
 收录《水浒传》《三国演义》《封神演义》《山海经》的 409 位人物与异兽，每位五种工艺，共 2045 版，另有 32 件立体手办。
 
