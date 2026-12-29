@@ -32,41 +32,35 @@ footer { display: flex; align-items: center }
 .downloads svg { width: .92em; fill: none; stroke: currentColor; stroke-width: 3 }
 footer a:hover { color: var(--aqua) }
 
-/* Independent, native players: keep the trailer wide and the game screen upright. */
-.shanhaice-clips { width: var(--page); max-width: 1100px; margin: 0 auto; padding: clamp(28px,4vw,56px) 0; color: var(--ivory) }
-.shanhaice-players { display: grid; grid-template-columns: minmax(0,256fr) minmax(0,81fr); align-items: start; gap: clamp(16px,2.5vw,36px) }
-.shanhaice-players figure { min-width: 0; margin: 0; scroll-margin-top: 1rem }
-.shanhaice-players figcaption { display: flex; flex-wrap: wrap; gap: .65em; align-items: baseline; margin: 0 0 .55em; color: var(--leaf) }
-.shanhaice-players figcaption span { font-size: .9em; color: var(--ivory) }
-.shanhaice-players video { width: 100%; height: auto; object-fit: contain; background: #080b10; border-radius: 8px }
+/* One feature: copy and native players share the same grid and page gutter. */
+.shanhaice-feature {
+  width: var(--page); margin: 0 auto; padding-block: clamp(24px,4vw,60px);
+  display: grid; align-items: center; gap: clamp(12px,1.8vw,28px);
+  grid-template-columns: minmax(225px,.78fr) minmax(0,1.85fr) minmax(0,.586fr);
+  grid-template-areas: "intro trailer gameplay";
+}
+.shanhaice-intro { grid-area: intro; min-width: 0; color: var(--ivory) }
+.shanhaice-intro .lettering { width: min(100%,235px); margin: .6rem 0 }
+.shanhaice-intro .pitch { font-size: clamp(14px,1.1vw,17px); line-height: 1.7; margin: .6rem 0 1rem }
+.shanhaice-intro .actions { justify-content: flex-start; gap: 6px 10px; font-size: 14px }
+.shanhaice-intro .actions a { min-width: 0; min-height: 44px }
+.shanhaice-feature figure { min-width: 0; margin: 0; scroll-margin-top: 1rem }
+.shanhaice-feature video { width: 100%; height: auto; object-fit: contain; background: #080b10; border-radius: 8px }
+#shanhaice-trailer { grid-area: trailer }
+#shanhaice-gameplay { grid-area: gameplay }
 #shanhaice-trailer video { aspect-ratio: 16/9 }
 #shanhaice-gameplay video { aspect-ratio: 9/16 }
-@media (max-width: 680px) {
-  .shanhaice-players { grid-template-columns: minmax(0,1fr); gap: 24px }
-  #shanhaice-gameplay video { max-width: min(100%, 30rem, 39svh); margin-inline: auto }
+@media (max-width: 900px) {
+  .shanhaice-feature { grid-template-columns: minmax(0,1fr) minmax(108px,29%); grid-template-areas: "intro gameplay" "trailer trailer"; gap: 14px; padding-block: 18px }
+  .shanhaice-intro .rubric { display: none }
+  .shanhaice-intro .lettering { width: min(90%,200px); margin-top: 0 }
+  .shanhaice-intro .pitch br { display: none }
+  .shanhaice-intro .actions a { padding: .3em .6em }
 }
 
 /* The release template inserts the film and a heading inside .wrap.
    Use the same heading above both the film and the two games. */
-#niuma {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  background:
-    radial-gradient(ellipse at 80% 0, #0e516955, transparent 54%),
-    radial-gradient(ellipse at 2% 50%, #46298588, transparent 68%),
-    radial-gradient(circle, #9d9ce621 1px, transparent 1.5px) 0 0/6px 6px,
-    #141432;
-  border-block: 1px solid #f5f0ff2e;
-}
-#niuma::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: repeating-conic-gradient(from 300deg at 20% 30%, #927af31a 0deg 3deg, transparent 3deg 11deg, #a6b6ff14 11deg 12deg, transparent 12deg 21deg);
-  mask-image: linear-gradient(130deg, black, transparent 54%);
-}
+#niuma { position: relative; isolation: isolate; color: var(--ivory) }
 .issue {
   display: grid;
   grid-template-columns: 32% minmax(0, 1fr);
@@ -163,19 +157,6 @@ body.hub #niuma-film {
   scroll-margin-top: 36px;
 }
 #niuma-film ~ .wrap #games { margin-top: clamp(46px, 5vw, 80px) }
-#games::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  inset: 35% calc(50% - 50vw) -4vw;
-  border-top: 6px solid var(--ink);
-  background:
-    radial-gradient(circle, #b574241f 1px, transparent 1.5px) 0 0/6px 6px,
-    #fff1cd;
-  transform: skewY(-1.35deg);
-}
-
 .games { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 44px) }
 article {
   --accent: var(--aqua);
@@ -299,7 +280,6 @@ footer span { margin-right: auto }
   .hub #niuma-film .time { font-size: 11px }
   .hub #niuma-film .sound { gap: 3px; padding: 0 2px }
   .hub #niuma-film .cinema:not(:fullscreen) .transport { height: 44px }
-  #games::before { top: 16%; border-width: 4px; transform: skewY(-2deg) }
   .hub .hub-head h1, body.hub #series h1 { margin: 26px 0; font-size: 24px }
   #niuma-film ~ .wrap #games { margin-top: 30px }
   .games { grid-template-columns: 1fr; gap: 26px }
