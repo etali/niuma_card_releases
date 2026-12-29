@@ -60,7 +60,17 @@ footer a:hover { color: var(--aqua) }
 
 /* The release template inserts the film and a heading inside .wrap.
    Use the same heading above both the film and the two games. */
-#niuma { position: relative; isolation: isolate; color: var(--ivory) }
+#niuma {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 80% 0, #0e516955, transparent 54%),
+    radial-gradient(ellipse at 2% 50%, #46298588, transparent 68%),
+    radial-gradient(circle, #9d9ce621 1px, transparent 1.5px) 0 0/6px 6px,
+    #141432;
+  border-block: 1px solid #f5f0ff2e;
+}
 .issue {
   display: grid;
   grid-template-columns: 32% minmax(0, 1fr);
