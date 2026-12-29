@@ -1,20 +1,20 @@
 {
   "name": "山海册",
   "category": "休闲",
-  "introduction": "嘶啦——裂口里喷出一道金光，绝世鎏金！1998 年的暑假，这一包让你撕到了。单机开卡收藏：手撕卡包，理牌入册，集齐水浒、三国、封神、山海经 409 位人物与异兽。",
+  "introduction": "撕开卡包，把卡册里空着的那一格补上。转一转卡牌，看光掠过鎏金边。从水浒、三国、封神和山海经里收集 409 位人物与异兽，每张卡都有五种工艺。集齐故事里的角色，再用三张余卡兑换手办，给它挑个桌上的位置。",
   "icon": "icon.png",
   "landscape": "banner.jpg",
   "square": "square.jpg",
   "screenshots": [
     "hero.jpg",
-    "five.jpg",
-    "tear.jpg",
-    "machine.jpg",
-    "wheel.jpg",
-    "coins.jpg",
-    "sort.jpg",
+    "figure.jpg",
     "album.jpg",
-    "figure.jpg"
+    "tear.jpg",
+    "back.jpg",
+    "machine.jpg",
+    "five.jpg",
+    "sort.jpg",
+    "prizes.jpg"
   ],
   "gameplay": "../../docs/img/old-cards/play.mp4"
 }

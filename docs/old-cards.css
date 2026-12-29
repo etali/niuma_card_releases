@@ -136,7 +136,7 @@ body.hub { background-color: var(--night) }
 .again:has(.apk-help) { flex-wrap: wrap }
 .again .apk-help { width: 100%; text-align: center }
 
-/* One vertical recording, eight playable steps, four card faces. */
+/* One landscape recording, nine playable steps, four card faces. */
 .legends h2 { font: 800 clamp(29px,3.25vw,49px)/1.32 var(--serif); letter-spacing: .03em }
 .legends .rubric + h2 { margin: .44em 0 .52em }
 .demo-block {
@@ -146,14 +146,14 @@ body.hub { background-color: var(--night) }
 }
 .presentation {
   display: grid;
-  grid-template-columns: minmax(0,1fr) 32%;
-  grid-template-areas: "info film" "shots film";
+  grid-template-columns: minmax(0,1fr) 53%;
+  grid-template-areas: "info film" "shots shots";
   align-items: center;
-  column-gap: 8%;
+  column-gap: 5%;
   row-gap: clamp(22px,2.6vw,42px);
   padding: clamp(58px,6.5vw,94px) min(3vw,48px);
 }
-.demo-info { grid-area: info; align-self: end }
+.demo-info { grid-area: info; align-self: center }
 .demo-info p { color: #574333; font-size: clamp(15px,1.25vw,19px); line-height: 1.85 }
 .demo-info .rubric { color: #a3371e; font-weight: 750 }
 .demo-info p+p { margin-top: .9em }
@@ -176,13 +176,13 @@ body.hub { background-color: var(--night) }
   border-radius: 14px;
   border: 1px solid #8563367a;
 }
-.recording video { aspect-ratio: 9/16; border-radius: 6px }
+.recording video { aspect-ratio: 16/9; border-radius: 6px }
 #shots {
   grid-area: shots;
   align-self: start;
   display: grid;
-  grid-template-columns: repeat(5,minmax(0,1fr));
-  gap: clamp(10px,1.25vw,22px);
+  grid-template-columns: repeat(9,minmax(0,1fr));
+  gap: clamp(8px,1vw,16px);
   scroll-margin-top: 6vh;
 }
 .shot img {
@@ -286,7 +286,7 @@ body.hub { background-color: var(--night) }
 @media (max-width:1060px) {
   .mast { gap: 2.7vw }
   body.legends { --page: 90% }
-  .presentation { padding-inline: 0; column-gap: 5%; grid-template-columns: minmax(0,1fr) 36% }
+  .presentation { padding-inline: 0; grid-template-columns: minmax(0,1fr) 50% }
   .again .actions { flex-direction: column; gap: .5em; align-items: stretch }
 }
 @media (max-width:760px) {
@@ -321,8 +321,8 @@ body.hub { background-color: var(--night) }
   .demo-info .rubric, .demo-info h2 { text-align: center }
   .demo-info .rubric::after { display: none }
   .demo-info p { font-size: 15px; line-height: 1.7 }
-  .recording { width: min(82%,38svh); min-width: min(60%,225px) }
-  #shots { width: 100%; margin-top: 8px; gap: 2.5% }
+  .recording { width: 100% }
+  #shots { width: 100%; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 8px; gap: 16px 3% }
   .shot span { font-size: clamp(12px,3vw,15px); letter-spacing: 0; line-height: 1.45 }
   .legends h2 { font-size: clamp(23px,6.56vw,34px) }
   .plates { padding-block: 44px }

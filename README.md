@@ -4,7 +4,7 @@
 
 ## 山海册
 
-[![山海册，关羽、哪吒和凤凰三张卡从撕开的金龙卡包里升起，背后是鎏金卡揭晓时的金光。](docs/img/old-cards/cover.webp)](https://etali.github.io/niuma_card_releases/old-cards.html)
+[![山海册，从撕开的卡包中露出的关羽鎏金卡，旁边是单刀赴会手办。](docs/img/old-cards/cover.webp)](https://etali.github.io/niuma_card_releases/old-cards.html)
 
 **回到 1998 年的书桌，撕开一包卡。** 摇瓷猪攒零钱，到售卡机挑包，从封边起撕。裂口透出金光，就是有好卡。拆包机一仓能替你拆二十包。翻开《山海册》，把新卡装进卡袋。书桌下还有两个抽屉，一边逛市场，一边兑手办。
 
@@ -81,7 +81,7 @@
 
 [select-assets.py](scripts/select-assets.py) 按文件名选取最近公开稳定版的附件。[build-pages.py](scripts/build-pages.py) 处理页面资源指纹、`data-asset` 下载按钮和网页试玩入口。附件缺失时，对应按钮会从发布页移除。山海册的 TapTap 入口写在 [old-cards.html](docs/old-cards.html) 和 [index.html](docs/index.html)，均指向 [TapTap 公开游戏页](https://www.taptap.cn/app/1194778)。原来的试玩地址 [old-cards-play/](docs/old-cards-play/index.html) 只留一页说明。牛马牌沿用 `<!-- browser-play -->` 插槽。
 
-山海册的[标题字](docs/old-cards-title.svg)使用 Noto Serif SC Black 字形排版。[横版封面、图标、实机截图与录屏、四张人物卡面](docs/img/old-cards/)随站点一起发布。[商店资料和实机截图](taptap/old-cards/store.json)按 TapTap 素材位归档。页面只提供公开发布的普通版，不提供无限金币测试版。
+山海册的[标题字](docs/old-cards-title.svg)使用 Noto Serif SC Black 字形排版。[横版封面、图标、实机截图与录屏、四张人物卡面](docs/img/old-cards/)随站点一起发布。[商店资料和实机截图](taptap/old-cards/store.json)按 TapTap 素材位归档。TapTap 与详情页共用横版实机录屏 [play.mp4](docs/img/old-cards/play.mp4)，游戏首页单独使用竖版 [portrait.mp4](docs/img/old-cards/portrait.mp4)。页面只提供公开发布的普通版，不提供无限金币测试版。
 
 ### 首页与短片
 
