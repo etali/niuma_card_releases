@@ -179,6 +179,23 @@ body.hub { background-color: var(--night) }
   border: 1px solid #8563367a;
 }
 .recording video { aspect-ratio: 9/16; border-radius: 6px }
+
+/* Keep the square artwork intact until the portrait recording plays. */
+#shanhaice-gameplay { position: relative }
+:is(#shanhaice-gameplay,.recording) .poster-backdrop {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(14px) brightness(.56);
+  clip-path: inset(0 round 7px);
+  pointer-events: none;
+}
+:is(#shanhaice-gameplay,.recording) video {
+  position: relative;
+  background: transparent;
+  object-fit: contain;
+}
 #shots {
   grid-area: shots;
   align-self: start;
