@@ -4,7 +4,7 @@
 
 ## 山海册
 
-[![山海册，从撕开的卡包中露出的关羽鎏金卡，旁边是单刀赴会手办。](docs/img/old-cards/cover.webp)](https://etali.github.io/niuma_card_releases/old-cards.html)
+[![山海册，哪吒与关羽相视，九尾妲己、吕布等群英环绕着拆开的朱焰卡包。](docs/img/old-cards/cover.webp)](https://etali.github.io/niuma_card_releases/old-cards.html)
 
 **回到 1998 年的书桌，撕开一包卡。** 摇瓷猪攒零钱，到售卡机挑包，从封边起撕。裂口透出金光，就是有好卡。拆包机一仓能替你拆二十包。翻开《山海册》，把新卡装进卡袋。书桌下还有两个抽屉，一边逛市场，一边兑手办。
 
