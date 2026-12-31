@@ -7,14 +7,14 @@
   "square": "square.jpg",
   "screenshots": [
     "hero.jpg",
-    "figure.jpg",
-    "album.jpg",
     "tear.jpg",
-    "back.jpg",
-    "machine.jpg",
     "five.jpg",
-    "sort.jpg",
-    "prizes.jpg"
+    "shop.jpg",
+    "machine.jpg",
+    "blueprint.jpg",
+    "album.jpg",
+    "prizes.jpg",
+    "figure.jpg"
   ],
   "gameplay": "../../docs/img/old-cards/play.mp4"
 }
