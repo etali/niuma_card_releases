@@ -81,7 +81,7 @@
 
 [select-assets.py](scripts/select-assets.py) 按文件名选取最近公开稳定版的附件。[build-pages.py](scripts/build-pages.py) 处理页面资源指纹、`data-asset` 下载按钮和网页试玩入口。附件缺失时，对应按钮会从发布页移除。山海册的 TapTap 入口写在 [old-cards.html](docs/old-cards.html) 和 [index.html](docs/index.html)，均指向 [TapTap 公开游戏页](https://www.taptap.cn/app/1194778)。原来的试玩地址 [old-cards-play/](docs/old-cards-play/index.html) 只留一页说明。牛马牌沿用 `<!-- browser-play -->` 插槽。
 
-山海册的[标题字](docs/old-cards-title.svg)使用 Noto Serif SC Black 字形排版。[横版封面、图标、实机截图与录屏、四张人物卡面](docs/img/old-cards/)随站点一起发布。[商店资料和实机截图](taptap/old-cards/store.json)按 TapTap 素材位归档。TapTap 与详情页共用横版实机录屏 [play.mp4](docs/img/old-cards/play.mp4)，游戏首页单独使用竖版 [portrait.mp4](docs/img/old-cards/portrait.mp4)。页面只提供公开发布的普通版，不提供无限金币测试版。
+山海册的[标题字](docs/old-cards-title.svg)使用 Noto Serif SC Black 字形排版。[横版封面、图标、实机截图与录屏、四张人物卡面](docs/img/old-cards/)随站点一起发布。[商店资料和实机截图](taptap/old-cards/store.json)按 TapTap 素材位归档。TapTap 与详情页共用 68 秒竖屏实机录屏 [play.mp4](docs/img/old-cards/play.mp4)，游戏首页使用 33 秒剪辑版 [portrait.mp4](docs/img/old-cards/portrait.mp4)。页面只提供公开发布的普通版，不提供无限金币测试版。
 
 ### 首页与短片
 
