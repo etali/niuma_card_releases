@@ -247,6 +247,41 @@ article:has(.in-scene) { box-shadow: 5px 5px var(--accent), 8px 8px var(--ink) }
 .hub footer { gap: 12px 26px; flex-wrap: wrap; padding: 28px 0 32px; font-size: 14px }
 footer span { margin-right: auto }
 
+#getdown-trailer {
+  width: var(--page);
+  margin-inline: auto;
+  padding-block: clamp(32px, 5vw, 76px);
+  border-bottom: 1px solid #ffffff26;
+  display: grid;
+  grid-template-columns: 33% minmax(0, 1fr);
+  align-items: center;
+  gap: 4%;
+}
+#getdown-trailer video { aspect-ratio: 16/9; border-radius: 8px; background: #070a10 }
+.trailer-label {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  font-size: 14px;
+  font-weight: 750;
+  color: #ffb437;
+}
+.trailer-label::before {
+  content: "";
+  width: 2.5em;
+  height: .88em;
+  transform: skewX(-25deg);
+  background: repeating-linear-gradient(to right, currentColor 0 6px, transparent 6px 10px);
+}
+.trailer-label time { font: 600 14px ui-monospace, monospace }
+.trailer-copy h2 { margin-block: .42em; font-size: clamp(21px, 2.75vw, 39px); letter-spacing: -.035em }
+.trailer-copy h2 + p { color: #ced3dd; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.7 }
+@media (max-width: 800px) {
+  #getdown-trailer { grid-template-columns: 1fr; gap: 18px }
+  .trailer-copy h2 { font-size: clamp(23px, 6.4vw, 32px); margin-bottom: 4px }
+  .trailer-copy br { display: none }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .poster img:first-child { transition: transform .32s ease-out }
   .game:hover .poster img:first-child { transform: scale(1.035) }

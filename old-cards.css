@@ -100,7 +100,7 @@ body.hub { background-color: var(--night) }
 }
 .actions { gap: 1em; font-weight: 730; flex-wrap: wrap; font-size: clamp(15px,1.28vw,20px) }
 .actions a { color: inherit; min-height: 48px; justify-content: center; gap: .6em; padding: .4em .6em }
-.actions :is(.launch,.watch), .actions .apk-download {
+.actions :is(.launch,.watch), .actions :is(.apk-download,.desktop-download) {
   min-width: 9.3em;
   min-height: max(48px,3.2em);
   padding: .6em 1.2em;
@@ -110,7 +110,7 @@ body.hub { background-color: var(--night) }
   background: linear-gradient(108deg,#ffe9b0,#edb264 58%,#fdd591);
   clip-path: polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px));
 }
-.actions :is(.launch,.watch)::before, .actions .apk-download::before {
+.actions :is(.launch,.watch)::before, .actions :is(.apk-download,.desktop-download)::before {
   content: "";
   z-index: -1;
   position: absolute;
@@ -118,15 +118,15 @@ body.hub { background-color: var(--night) }
   border: 1px solid #7942127a;
 }
 .actions :is(.launch,.watch) svg { width: .85em }
-.actions .apk-download svg { width: .94em }
-.actions .apk-download { background: #141b22d9; color: var(--leaf) }
-.actions .apk-download::before { border-color: #ebb55f9f }
+.actions :is(.apk-download,.desktop-download) svg { width: .94em }
+.actions :is(.apk-download,.desktop-download) { background: #141b22d9; color: var(--leaf) }
+.actions :is(.apk-download,.desktop-download)::before { border-color: #ebb55f9f }
 .actions .more { gap: .75em }
 .actions .more span { font: 1.4em/1 sans-serif }
 .actions .more:hover { color: var(--leaf) }
 .actions a:is(.launch,.watch):is(:hover,:focus-visible) { background: #fff0c8 }
-.actions .apk-download:is(:hover,:focus-visible) { background: #43271b; color: #fff7e7 }
-.actions :is(.launch,.watch):focus-visible, .actions .apk-download:focus-visible { text-decoration: underline; text-underline-offset: 4px }
+.actions :is(.apk-download,.desktop-download):is(:hover,:focus-visible) { background: #43271b; color: #fff7e7 }
+.actions :is(.launch,.watch):focus-visible, .actions :is(.apk-download,.desktop-download):focus-visible { text-decoration: underline; text-underline-offset: 4px }
 .actions [data-asset]:not([href]), .actions:has(.apk-download[href]) .watch { display: none }
 #recording { scroll-margin-top: 4vh }
 .feature-copy:not(:has(.apk-download[href])) .save-hint { display: none }
@@ -333,7 +333,7 @@ body.hub { background-color: var(--night) }
   .feature .lettering { width: min(54vw,290px); margin: 0 auto }
   .feature .pitch { font-size: clamp(15px,4vw,18px); margin: 1em 0 1.35em; line-height: 1.75 }
   .actions, .again .actions { flex-direction: row; align-items: stretch; justify-content: center; flex-wrap: wrap; gap: .9em }
-  .actions :is(.launch,.watch), .actions .apk-download { min-width: 8.8em; padding: .6em 1em }
+  .actions :is(.launch,.watch), .actions :is(.apk-download,.desktop-download) { min-width: 8.8em; padding: .6em 1em }
   .feature .save-hint { margin-top: 12px; font-size: 12px }
   .presentation { display: flex; flex-direction: column; padding: 40px 0; gap: 28px }
   .demo-info { align-self: center }
@@ -360,7 +360,7 @@ body.hub { background-color: var(--night) }
   .mast .downloads svg { display: none }
   .actions, .again .actions { gap: 8px; font-size: 14px }
   .feature .pitch { font-size: 14px }
-  .actions :is(.launch,.watch), .actions .apk-download { min-width: 0; padding-inline: .9em }
+  .actions :is(.launch,.watch), .actions :is(.apk-download,.desktop-download) { min-width: 0; padding-inline: .9em }
 }
 
 #media { border-block: 1px solid var(--rim); padding-block: clamp(34px,5vw,68px) }
@@ -396,3 +396,29 @@ body.hub { background-color: var(--night) }
   .gallery a:first-child, .gallery a:nth-child(2) { grid-area: auto / span 3 }
 }
 @media (max-width:365px) { .legends .mast a[href="#art"] { display: none } }
+
+/* 两排平台入口。缺少某一平台的公开包时，其他按钮自然补位。 */
+.actions.download-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  width: min(100%,20em);
+  gap: .6em;
+}
+.actions.download-grid > a { min-width: 0; padding-inline: .4em; white-space: nowrap }
+.download-grid .more { grid-column: 1 / -1; justify-self: start }
+.shanhaice-intro .download-grid > a { gap: .4em; padding-inline: .2em }
+.feature .desktop-hint { color: #e3d6c0; max-width: 32em; text-wrap: pretty; margin-top: 8px; font-size: 13px }
+.feature .download-grid + .desktop-hint { margin-top: 16px }
+.feature-copy:not(:has([data-asset="old-cards-win64.zip"][href])) .win-hint,
+.feature-copy:not(:has([data-asset="old-cards-macos.zip"][href])) .mac-hint { display: none }
+@media (max-width:760px) {
+  .legends .download-grid, .feature .desktop-hint { margin-inline: auto }
+  .feature .desktop-hint { font-size: 12px }
+}
+@media (max-width:430px) {
+  .shanhaice-intro .download-grid { font-size: 13px; gap: 6px }
+  .shanhaice-intro .download-grid svg { display: none }
+}
+@media (max-width:360px) {
+  .shanhaice-intro .download-grid { grid-template-columns: 1fr }
+}
