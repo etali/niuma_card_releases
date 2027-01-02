@@ -92,7 +92,7 @@
 
 ### 首页与短片
 
-《3D版是男人就下100层》的[素材清单](taptap/getdown/store.json)按 TapTap 主页顺序列出十张实机截图，同目录保存图标、两张宣传图、横版宣传片和竖版实录。首页的 `#getdown-trailer` 只展示[横版宣传片](docs/media/getdown/trailer.mp4)，使用[轻量封面](docs/img/getdown/cover.webp)。更新时保留原有牛马短片，选择 `film=keep`。
+《3D版本下100层》的[素材清单](taptap/getdown/store.json)按 TapTap 主页顺序列出十张实机截图，同目录保存图标、两张宣传图、横版宣传片和竖版实录。首页的 `#getdown-trailer` 只展示[横版宣传片](docs/media/getdown/trailer.mp4)，使用[轻量封面](docs/img/getdown/cover.webp)。更新时保留原有牛马短片，选择 `film=keep`。
 
 [首页](docs/index.html) 使用 [games.css](docs/games.css)、[old-cards.css](docs/old-cards.css) 和 [hub.js](docs/hub.js)。独立作品山海册使用 `#old-cards` 区域。牛马系列使用 `#niuma` 区域，`#niuma-film` 直达短片，`#games` 直达两款游戏。
 
