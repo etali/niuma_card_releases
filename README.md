@@ -67,6 +67,12 @@
 
 主页的横竖屏插画和标题沿用游戏主视觉，基于项目角色和构图经 OpenAI ImageGen 重绘。卡牌和演示取自游戏画面。
 
+## 宣传片
+
+[《3D版是男人就下100层》 · 22 秒](https://etali.github.io/niuma_card_releases/#getdown-trailer)
+
+头顶的尖刺越压越低，脚下的玻璃一踩就碎。看准下一块平台，从 100 楼跳到井底。
+
 ## 主页发布
 
 源码与演示素材位于 `main` 分支的 [docs](docs/) 目录，组装脚本位于 [scripts](scripts/)。在签名仓库运行「游戏主页 · 发布」工作流，可选 Mac 本机或 GitHub 托管。工作流生成静态站点并推送到 `gh-pages` 分支，GitHub Pages 从分支根目录发布。各游戏的安装包工作流不会自动更新站点。
@@ -85,6 +91,8 @@
 山海册的[标题字](docs/old-cards-title.svg)使用 Noto Serif SC Black 字形排版。[横版封面、图标、实机截图与录屏、四张人物卡面](docs/img/old-cards/)随站点一起发布。[商店资料和实机截图](taptap/old-cards/store.json)按 TapTap 素材位归档。TapTap 与详情页共用 68 秒竖屏实机录屏 [play.mp4](docs/img/old-cards/play.mp4)，游戏首页使用 33 秒剪辑版 [portrait.mp4](docs/img/old-cards/portrait.mp4)。页面只提供公开发布的普通版，不提供无限金币测试版。
 
 ### 首页与短片
+
+《3D版是男人就下100层》的[素材清单](taptap/getdown/store.json)按 TapTap 主页顺序列出十张实机截图，同目录保存图标、两张宣传图、横版宣传片和竖版实录。首页的 `#getdown-trailer` 只展示[横版宣传片](docs/media/getdown/trailer.mp4)，使用[轻量封面](docs/img/getdown/cover.webp)。更新时保留原有牛马短片，选择 `film=keep`。
 
 [首页](docs/index.html) 使用 [games.css](docs/games.css)、[old-cards.css](docs/old-cards.css) 和 [hub.js](docs/hub.js)。独立作品山海册使用 `#old-cards` 区域。牛马系列使用 `#niuma` 区域，`#niuma-film` 直达短片，`#games` 直达两款游戏。
 
