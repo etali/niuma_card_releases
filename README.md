@@ -8,7 +8,7 @@
 
 **回到 1998 年的书桌，撕开一包卡。** 摇瓷猪攒零钱，到售卡机挑包，从封边起撕。裂口透出金光，就是有好卡。拆包机一仓能替你拆二十包。翻开《山海册》，把新卡装进卡袋。书桌下还有两个抽屉，一边逛市场，一边兑手办。
 
-[在 TapTap 试玩](https://www.taptap.cn/app/1194778) · [游戏主页与安卓版下载](https://etali.github.io/niuma_card_releases/old-cards.html) · [宣传片](https://etali.github.io/niuma_card_releases/#shanhaice-trailer) · [实机录屏](https://etali.github.io/niuma_card_releases/#shanhaice-gameplay) · [看看四书人物](https://etali.github.io/niuma_card_releases/old-cards.html#art)
+[在 TapTap 试玩](https://www.taptap.cn/app/1194778) · [下载 Windows、macOS 或安卓版](https://etali.github.io/niuma_card_releases/old-cards.html) · [宣传片](https://etali.github.io/niuma_card_releases/#shanhaice-trailer) · [实机录屏](https://etali.github.io/niuma_card_releases/#shanhaice-gameplay) · [看看四书人物](https://etali.github.io/niuma_card_releases/old-cards.html#art)
 
 收录《水浒传》《三国演义》《封神演义》《山海经》的 409 位人物与异兽，每位五种工艺，共 2045 版，另有 32 件立体手办。
 
@@ -76,6 +76,7 @@
 | 作品 | 页面与样式 | 稳定版标签示例 | 发布附件 |
 |---|---|---|---|
 | 山海册 | [old-cards.html](docs/old-cards.html)、[old-cards.css](docs/old-cards.css)、[old-cards.js](docs/old-cards.js) | `old-cards-v1.0` | `old-cards.apk` 提供安卓下载。H5 只送往 TapTap，不在这里发布 |
+| 山海册桌面版 | 同上 | `old-cards-desktop-v0.1.2` | `old-cards-win64.zip` 和 `old-cards-macos.zip` 分别跟踪最近公开版本 |
 | 牛马打转 | [niuma-battle.html](docs/niuma-battle.html)、[battle.css](docs/battle.css)、[battle.js](docs/battle.js) | `niuma-battle-v1.0` | 安卓和 macOS 下载 |
 | 牛马牌 | [niuma-card.html](docs/niuma-card.html)、[home.css](docs/home.css)、[home.js](docs/home.js) | `v3.8` | `niuma-web.zip` 导出到 `play/`，另有各平台客户端 |
 
