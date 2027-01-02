@@ -1,0 +1,22 @@
+{
+  "name": "3D版是男人就下100层",
+  "category": "动作",
+  "introduction": "头顶的尖刺在往下压，脚下的玻璃一踩就碎。看准下一块平台，从 100 楼跳到井底。十座深井里，有会合拢的折扇、开裂的冰桥，还有能把你托起来的风。",
+  "icon": "icon.jpg",
+  "landscape": "banner.jpg",
+  "square": "square.jpg",
+  "screenshots": [
+    "shaft.jpg",
+    "ice.jpg",
+    "wind.jpg",
+    "forge.jpg",
+    "fan.jpg",
+    "fungi.jpg",
+    "harbor.jpg",
+    "temple.jpg",
+    "factory.jpg",
+    "rain.jpg"
+  ],
+  "trailer": "trailer.mp4",
+  "gameplay": "play.mp4"
+}
